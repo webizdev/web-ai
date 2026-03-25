@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LearnFlow — Platform E-Learning Premium</title>
+  <meta name="description" content="Belajar dengan video terstruktur dalam tahap-tahap. Akses konten premium dengan membership.">
+  <link rel="icon" id="faviconLink" href="">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="container">
+    <a href="#" class="navbar-brand">
+      <span class="brand-icon" id="navLogoIcon">▶</span>
+      <span id="navLogoText">LearnFlow</span>
+    </a>
+    <ul class="navbar-nav" id="navMenu">
+      <li><a href="#features">Fitur</a></li>
+      <li><a href="#stages">Tahapan</a></li>
+      <li><a href="#pricing">Harga</a></li>
+    </ul>
+    <div class="navbar-actions" id="navActions">
+      <button class="btn btn-ghost" onclick="openModal('loginModal')">Masuk</button>
+      <button class="btn btn-primary btn-sm" onclick="openModal('registerModal')">Daftar</button>
+      <button class="navbar-toggle" onclick="toggleNav()" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge" id="heroBadge">🚀 Platform Belajar #1</div>
+      <h1><span id="heroTitle">Belajar Skill Baru</span><br><span class="gradient-text" id="heroHighlight">Selangkah Demi Selangkah</span></h1>
+      <p class="hero-desc" id="heroDesc">Akses ratusan video pembelajaran terstruktur dalam tahap-tahap yang mudah diikuti.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary btn-lg" id="heroBtnPrimary" onclick="openModal('registerModal')">Mulai Belajar →</button>
+        <button class="btn btn-secondary btn-lg" id="heroBtnSecondary" onclick="scrollToEl('#stages')">Lihat Materi</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat-item"><div class="hero-stat-value" id="stat1V">50+</div><div class="hero-stat-label" id="stat1L">Video Materi</div></div>
+        <div class="hero-stat-item"><div class="hero-stat-value" id="stat2V">10+</div><div class="hero-stat-label" id="stat2L">Tahap Belajar</div></div>
+        <div class="hero-stat-item"><div class="hero-stat-value" id="stat3V">500+</div><div class="hero-stat-label" id="stat3L">Member Aktif</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-overline" id="featOverline">Kenapa LearnFlow?</div>
+      <h2 class="section-title" id="featTitle">Fitur yang Memudahkan Belajarmu</h2>
+      <p class="section-desc" id="featDesc">Dirancang khusus untuk pengalaman belajar yang efektif.</p>
+    </div>
+    <div class="features-grid" id="featuresGrid">
+      <!-- rendered by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- STAGES PREVIEW -->
+<section class="section" id="stages" style="background: var(--bg-secondary);">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-overline" id="stgOverline">Kurikulum</div>
+      <h2 class="section-title" id="stgTitle">Tahapan Pembelajaran</h2>
+      <p class="section-desc" id="stgDesc">Ikuti tahapan yang sudah disusun secara sistematis.</p>
+    </div>
+    <div class="stages-preview" id="stagesPreview"><!-- rendered by JS --></div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section" id="pricing">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-overline" id="prcOverline">Membership</div>
+      <h2 class="section-title" id="prcTitle">Pilih Paket Belajarmu</h2>
+      <p class="section-desc" id="prcDesc">Investasi terbaik untuk masa depan karirmu.</p>
+    </div>
+    <div class="pricing-grid" id="pricingGrid"><!-- rendered by JS --></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section" id="ctaSection" style="background: var(--bg-secondary);">
+  <div class="container" style="text-align:center;">
+    <h2 class="section-title" id="ctaTitle">Siap Mulai Belajar?</h2>
+    <p class="section-desc" id="ctaDesc" style="margin-bottom:var(--space-xl);"></p>
+    <button class="btn btn-primary btn-lg" id="ctaBtn" onclick="openModal('registerModal')">Daftar Sekarang</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand" id="footerBrand">▶ LearnFlow</div>
+        <p class="footer-desc" id="footerDesc"></p>
+        <p class="footer-desc mt-md" id="footerAddress" style="font-size:0.8rem;"></p>
+      </div>
+      <div>
+        <div class="footer-title">Navigasi</div>
+        <ul class="footer-links">
+          <li><a href="#features">Fitur</a></li>
+          <li><a href="#stages">Tahapan</a></li>
+          <li><a href="#pricing">Harga</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-title">Bantuan</div>
+        <ul class="footer-links">
+          <li><a href="#" id="footerWaLink">Hubungi CS</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Kebijakan Privasi</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom" id="footerCopy">&copy; 2026 LearnFlow. All rights reserved.</div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOATING -->
+<a href="#" class="wa-float" id="waFloat" target="_blank" rel="noopener" title="Chat via WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal">
+    <div class="modal-header"><h3>Masuk ke Akun</h3><button class="modal-close" onclick="closeModal('loginModal')">&times;</button></div>
+    <div class="modal-body">
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group"><label class="form-label">Email</label><input type="email" class="form-input" id="loginEmail" placeholder="email@contoh.com" required></div>
+        <div class="form-group"><label class="form-label">Password</label><input type="password" class="form-input" id="loginPassword" placeholder="Masukkan password" required></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;" id="loginBtn">Masuk</button>
+      </form>
+      <div class="divider"></div>
+      <p class="text-center text-sm text-muted">Belum punya akun? <a href="#" onclick="switchModal('loginModal','registerModal')">Daftar di sini</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- REGISTER MODAL -->
+<div class="modal-overlay" id="registerModal">
+  <div class="modal">
+    <div class="modal-header"><h3>Buat Akun Baru</h3><button class="modal-close" onclick="closeModal('registerModal')">&times;</button></div>
+    <div class="modal-body">
+      <form id="registerForm" onsubmit="handleRegister(event)">
+        <div class="form-group"><label class="form-label">Nama Lengkap</label><input type="text" class="form-input" id="regName" placeholder="Nama kamu" required></div>
+        <div class="form-group"><label class="form-label">Email</label><input type="email" class="form-input" id="regEmail" placeholder="email@contoh.com" required></div>
+        <div class="form-group"><label class="form-label">Password</label><input type="password" class="form-input" id="regPassword" placeholder="Minimal 6 karakter" minlength="6" required></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;" id="regBtn">Daftar</button>
+      </form>
+      <div class="divider"></div>
+      <p class="text-center text-sm text-muted">Sudah punya akun? <a href="#" onclick="switchModal('registerModal','loginModal')">Masuk di sini</a></p>
+    </div>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/site-config.js"></script>
+<script>
+  // ---- Load site config & render ----
+  (async () => {
+    let C = SiteConfig.load();
+    const remote = await SiteConfig.loadFromSupabase();
+    if (remote) C = remote;
+
+    const id = C.identity, hero = C.hero, feat = C.features, stg = C.stages, prc = C.pricing, cta = C.cta, ft = C.footer;
+
+    // Identity
+    document.title = id.siteName + ' — Platform E-Learning Premium';
+    document.getElementById('navLogoIcon').textContent = id.logoIcon;
+    document.getElementById('navLogoText').textContent = id.logoText;
+    if (id.favicon) document.getElementById('faviconLink').href = id.favicon;
+
+    // Hero
+    document.getElementById('heroBadge').textContent = hero.badge;
+    document.getElementById('heroTitle').textContent = hero.title;
+    document.getElementById('heroHighlight').textContent = hero.titleHighlight;
+    document.getElementById('heroDesc').textContent = hero.description;
+    document.getElementById('heroBtnPrimary').textContent = hero.btnPrimary;
+    document.getElementById('heroBtnSecondary').textContent = hero.btnSecondary;
+    document.getElementById('stat1V').textContent = hero.stat1Value;
+    document.getElementById('stat1L').textContent = hero.stat1Label;
+    document.getElementById('stat2V').textContent = hero.stat2Value;
+    document.getElementById('stat2L').textContent = hero.stat2Label;
+    document.getElementById('stat3V').textContent = hero.stat3Value;
+    document.getElementById('stat3L').textContent = hero.stat3Label;
+
+    // Features
+    document.getElementById('featOverline').textContent = feat.overline;
+    document.getElementById('featTitle').textContent = feat.title;
+    document.getElementById('featDesc').textContent = feat.description;
+    document.getElementById('featuresGrid').innerHTML = (feat.items || []).map(f => `
+      <div class="feature-card">
+        <div class="feature-icon ${f.colorClass}">${f.icon}</div>
+        <h3 class="feature-title">${f.title}</h3>
+        <p class="feature-desc">${f.description}</p>
+      </div>`).join('');
+
+    // Stages section headers
+    document.getElementById('stgOverline').textContent = stg.overline;
+    document.getElementById('stgTitle').textContent = stg.title;
+    document.getElementById('stgDesc').textContent = stg.description;
+
+    // Stages preview — load from Supabase or demo
+    let stages = [];
+    if (window.supabaseClient) {
+      const { data } = await window.supabaseClient.from('learn_stages').select('*').eq('is_published', true).order('order_index');
+      stages = data || [];
+    }
+    if (stages.length === 0) {
+      stages = [
+        { title: 'Dasar-Dasar Fundamental', description: 'Pahami konsep dasar yang menjadi fondasi.', videoCount: 8, hours: 2 },
+        { title: 'Praktik & Penerapan', description: 'Terapkan teori ke dalam praktik nyata.', videoCount: 12, hours: 3 },
+        { title: 'Proyek & Studi Kasus', description: 'Bangun proyek nyata dari industri.', videoCount: 10, hours: 4 },
+      ];
+    }
+    const icons = ['📖','🔧','🚀','💡','🎯','🏆'];
+    const grads = [
+      'linear-gradient(135deg,rgba(124,58,237,.3),rgba(59,130,246,.2))',
+      'linear-gradient(135deg,rgba(59,130,246,.3),rgba(16,185,129,.2))',
+      'linear-gradient(135deg,rgba(16,185,129,.3),rgba(245,158,11,.2))',
+      'linear-gradient(135deg,rgba(245,158,11,.3),rgba(239,68,68,.2))',
+    ];
+    document.getElementById('stagesPreview').innerHTML = stages.map((s,i) => `
+      <div class="stage-card">
+        <div class="stage-card-thumb" style="background:${grads[i%grads.length]}">${icons[i%icons.length]}<span class="stage-number">Tahap ${i+1}</span></div>
+        <div class="stage-card-body">
+          <h3 class="stage-card-title">${s.title}</h3>
+          <div class="stage-card-meta"><span>🎬 ${s.videoCount||'—'} Video</span><span>⏱️ ${s.hours||'—'} Jam</span></div>
+          <p class="card-desc">${s.description||''}</p>
+        </div>
+      </div>`).join('');
+
+    // Pricing section headers
+    document.getElementById('prcOverline').textContent = prc.overline;
+    document.getElementById('prcTitle').textContent = prc.title;
+    document.getElementById('prcDesc').textContent = prc.description;
+
+    // Pricing cards — from Supabase or demo
+    let plans = [];
+    if (window.supabaseClient) {
+      const { data } = await window.supabaseClient.from('learn_membership_plans').select('*').eq('is_active', true).order('price');
+      plans = data || [];
+    }
+    if (plans.length === 0) {
+      plans = [
+        { name:'Basic', description:'Untuk pemula', price:99000, duration_days:30, max_stage_access:3, features:['Akses 3 Tahap Pertama','Video HD','Progress Tracking','Akses 30 Hari'] },
+        { name:'Premium', description:'Paling populer', price:199000, duration_days:30, max_stage_access:null, featured:true, features:['Akses Semua Tahap','Video HD','Progress Tracking','Akses 30 Hari','Priority Support'] },
+        { name:'Lifetime', description:'Sekali bayar', price:499000, duration_days:99999, max_stage_access:null, features:['Akses Semua Tahap','Video HD','Progress Tracking','Akses Selamanya','Priority Support','Update Materi Gratis'] },
+      ];
+    }
+    function fmtP(p){return new Intl.NumberFormat('id-ID').format(p);}
+    document.getElementById('pricingGrid').innerHTML = plans.map(p => {
+      const isFeatured = p.featured || false;
+      const period = p.duration_days >= 99999 ? '/selamanya' : `/${p.duration_days} hari`;
+      const feats = p.features || [`Akses ${p.max_stage_access||'Semua'} Tahap`,`${p.duration_days} Hari`];
+      return `
+        <div class="pricing-card${isFeatured?' featured':''}">
+          <div class="pricing-name">${p.name}</div>
+          <p class="text-muted text-sm">${p.description||''}</p>
+          <div class="pricing-price"><span class="currency">Rp</span>${fmtP(p.price)}<span class="period">${period}</span></div>
+          <ul class="pricing-features">${feats.map(f=>`<li>${f}</li>`).join('')}</ul>
+          <button class="btn ${isFeatured?'btn-primary':'btn-secondary'}" style="width:100%;" onclick="openModal('registerModal')">Pilih ${p.name}</button>
+        </div>`;
+    }).join('');
+
+    // CTA
+    document.getElementById('ctaTitle').textContent = cta.title;
+    document.getElementById('ctaDesc').textContent = cta.description;
+  document.getElementById('ctaBtn').textContent = cta.btnText;
+
+  // Footer
+  document.getElementById('footerBrand').textContent = id.logoIcon + ' ' + id.logoText;
+  document.getElementById('footerDesc').textContent = ft.description;
+  document.getElementById('footerAddress').textContent = id.address || '';
+  document.getElementById('footerCopy').textContent = ft.copyright;
+
+  // WhatsApp
+  const waNum = id.csWhatsapp || '';
+  const waEl = document.getElementById('waFloat');
+  if (waNum) {
+    waEl.href = 'https://wa.me/' + waNum.replace(/[^0-9]/g, '');
+    document.getElementById('footerWaLink').href = waEl.href;
+  } else {
+    waEl.style.display = 'none';
+  }
+  })(); // Close main async block
+
+  // Nav toggle
+  function toggleNav() { document.getElementById('navMenu').classList.toggle('active'); }
+  function openModal(id) { document.getElementById(id).classList.add('active'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+  function switchModal(a,b) { closeModal(a); setTimeout(()=>openModal(b),200); }
+  document.querySelectorAll('.modal-overlay').forEach(el => { el.addEventListener('click',e=>{ if(e.target===el) closeModal(el.id); }); });
+  function scrollToEl(s) { document.querySelector(s)?.scrollIntoView({behavior:'smooth'}); }
+  window.addEventListener('scroll',()=>{ document.querySelector('.navbar').style.background = scrollY>50?'rgba(7,7,26,.95)':'rgba(7,7,26,.8)'; });
+
+  // Auth
+  async function handleLogin(e) {
+    e.preventDefault();
+    const btn=document.getElementById('loginBtn'); btn.textContent='Memproses...'; btn.disabled=true;
+    try {
+      await Auth.login(document.getElementById('loginEmail').value, document.getElementById('loginPassword').value);
+      const p=await Auth.getProfile();
+      window.location.href = p?.role==='admin'?'admin.html':'dashboard.html';
+    } catch(err){ showToast(err.message||'Login gagal','error'); }
+    btn.textContent='Masuk'; btn.disabled=false;
+  }
+  async function handleRegister(e) {
+    e.preventDefault();
+    const btn=document.getElementById('regBtn'); btn.textContent='Memproses...'; btn.disabled=true;
+    try {
+      await Auth.register(document.getElementById('regEmail').value, document.getElementById('regPassword').value, document.getElementById('regName').value);
+      showToast('Pendaftaran berhasil! Cek email untuk verifikasi.','success');
+      closeModal('registerModal');
+    } catch(err){ showToast(err.message||'Pendaftaran gagal','error'); }
+    btn.textContent='Daftar'; btn.disabled=false;
+  }
+
+  // Check session
+  (async()=>{
+    const s=await Auth.getSession();
+    if(s){ const p=await Auth.getProfile(); document.getElementById('navActions').innerHTML=`<a href="${p?.role==='admin'?'admin.html':'dashboard.html'}" class="btn btn-primary btn-sm">Dashboard →</a>`; }
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — LearnFlow</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div class="layout-sidebar">
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="index.html" class="sidebar-brand"><span class="brand-icon">▶</span> LearnFlow</a>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Dashboard</div>
+        <a href="#" class="sidebar-link active" onclick="showView('overview')"><span class="link-icon">📊</span> Overview</a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Website</div>
+        <a href="#" class="sidebar-link" onclick="showView('website')"><span class="link-icon">🌐</span> Edit Halaman</a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Konten</div>
+        <a href="#" class="sidebar-link" onclick="showView('stages')"><span class="link-icon">📚</span> Tahapan</a>
+        <a href="#" class="sidebar-link" onclick="showView('videos')"><span class="link-icon">🎬</span> Video</a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Pengelolaan</div>
+        <a href="#" class="sidebar-link" onclick="showView('members')"><span class="link-icon">👥</span> Member</a>
+        <a href="#" class="sidebar-link" onclick="showView('plans')"><span class="link-icon">💎</span> Paket</a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Keuangan</div>
+        <a href="#" class="sidebar-link" onclick="showView('payment')"><span class="link-icon">💳</span> Pembayaran</a>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-user-avatar">A</div>
+        <div class="sidebar-user-info"><div class="sidebar-user-name">Admin</div><div class="sidebar-user-role">Administrator</div></div>
+      </div>
+      <button class="btn btn-ghost btn-sm" style="width:100%;margin-top:8px;" onclick="Auth.logout()">Keluar</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main-content">
+    <header class="main-header">
+      <div class="flex" style="gap:var(--space-md);align-items:center;"><button class="sidebar-toggle" onclick="toggleSidebar()">☰</button><h1 id="pageTitle">Overview</h1></div>
+      <div id="headerActions"></div>
+    </header>
+
+    <div class="main-body">
+
+      <!-- === OVERVIEW === -->
+      <div class="page-view active" id="view-overview">
+        <div class="grid-4">
+          <div class="stat-card"><div class="stat-icon" style="background:rgba(124,58,237,.15);color:var(--primary-light);">📚</div><div class="stat-value" id="oStages">0</div><div class="stat-label">Tahap</div></div>
+          <div class="stat-card"><div class="stat-icon" style="background:rgba(59,130,246,.15);color:var(--accent-light);">🎬</div><div class="stat-value" id="oVideos">0</div><div class="stat-label">Video</div></div>
+          <div class="stat-card"><div class="stat-icon" style="background:rgba(16,185,129,.15);color:var(--success);">👥</div><div class="stat-value" id="oMembers">0</div><div class="stat-label">Member</div></div>
+          <div class="stat-card"><div class="stat-icon" style="background:rgba(245,158,11,.15);color:var(--warning);">💎</div><div class="stat-value" id="oPlans">0</div><div class="stat-label">Paket</div></div>
+        </div>
+      </div>
+
+      <!-- ========== WEBSITE EDITOR ========== -->
+      <div class="page-view" id="view-website">
+
+        <!-- Panel: Identitas -->
+        <div class="editor-panel open" id="panelIdentity">
+          <div class="editor-panel-header" onclick="togglePanel('panelIdentity')">
+            <div class="editor-panel-title">🏷️ Identitas Website</div><span class="editor-panel-toggle">▼</span>
+          </div>
+          <div class="editor-panel-body">
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Nama Website</label><input class="form-input" id="wSiteName"></div>
+              <div class="form-group"><label class="form-label">No. WhatsApp CS (628xxx)</label><input class="form-input" id="wCsWa" placeholder="628123456789"></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Icon Logo (emoji)</label><input class="form-input" id="wLogoIcon" style="font-size:1.3rem;"></div>
+              <div class="form-group"><label class="form-label">Teks Logo</label><input class="form-input" id="wLogoText"></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Favicon URL</label><input class="form-input" id="wFavicon" placeholder="https://..."></div>
+              <div class="form-group"><label class="form-label">Alamat</label><input class="form-input" id="wAddress"></div>
+            </div>
+            <button class="btn btn-primary btn-sm mt-md" onclick="saveIdentity()">Simpan Identitas</button>
+          </div>
+        </div>
+
+        <!-- Panel: Hero -->
+        <div class="editor-panel" id="panelHero">
+          <div class="editor-panel-header" onclick="togglePanel('panelHero')">
+            <div class="editor-panel-title">🎯 Hero Section</div><span class="editor-panel-toggle">▼</span>
+          </div>
+          <div class="editor-panel-body">
+            <div class="form-group"><label class="form-label">Badge Text</label><input class="form-input" id="wHeroBadge"></div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Judul Utama</label><input class="form-input" id="wHeroTitle"></div>
+              <div class="form-group"><label class="form-label">Judul Highlight (gradient)</label><input class="form-input" id="wHeroHighlight"></div>
+            </div>
+            <div class="form-group"><label class="form-label">Deskripsi</label><textarea class="form-textarea" id="wHeroDesc" rows="3"></textarea></div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Tombol Utama</label><input class="form-input" id="wHeroBtnP"></div>
+              <div class="form-group"><label class="form-label">Tombol Sekunder</label><input class="form-input" id="wHeroBtnS"></div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--space-md);">
+              <div class="form-group"><label class="form-label">Stat 1 Nilai</label><input class="form-input" id="wS1V"><label class="form-label mt-sm">Label</label><input class="form-input" id="wS1L"></div>
+              <div class="form-group"><label class="form-label">Stat 2 Nilai</label><input class="form-input" id="wS2V"><label class="form-label mt-sm">Label</label><input class="form-input" id="wS2L"></div>
+              <div class="form-group"><label class="form-label">Stat 3 Nilai</label><input class="form-input" id="wS3V"><label class="form-label mt-sm">Label</label><input class="form-input" id="wS3L"></div>
+            </div>
+            <button class="btn btn-primary btn-sm mt-md" onclick="saveHero()">Simpan Hero</button>
+          </div>
+        </div>
+
+        <!-- Panel: Fitur -->
+        <div class="editor-panel" id="panelFeatures">
+          <div class="editor-panel-header" onclick="togglePanel('panelFeatures')">
+            <div class="editor-panel-title">✨ Section Fitur</div><span class="editor-panel-toggle">▼</span>
+          </div>
+          <div class="editor-panel-body">
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Overline</label><input class="form-input" id="wFeatOvl"></div>
+              <div class="form-group"><label class="form-label">Judul Section</label><input class="form-input" id="wFeatTtl"></div>
+            </div>
+            <div class="form-group"><label class="form-label">Deskripsi Section</label><input class="form-input" id="wFeatDsc"></div>
+            <div class="divider"></div>
+            <label class="form-label mb-md">4 Fitur Cards</label>
+            <div class="feature-editor-grid" id="featureEditorGrid">
+              <!-- rendered by JS -->
+            </div>
+            <button class="btn btn-primary btn-sm mt-lg" onclick="saveFeatures()">Simpan Fitur</button>
+          </div>
+        </div>
+
+        <!-- Panel: Kurikulum -->
+        <div class="editor-panel" id="panelStages">
+          <div class="editor-panel-header" onclick="togglePanel('panelStages')">
+            <div class="editor-panel-title">📚 Section Kurikulum</div><span class="editor-panel-toggle">▼</span>
+          </div>
+          <div class="editor-panel-body">
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Overline</label><input class="form-input" id="wStgOvl"></div>
+              <div class="form-group"><label class="form-label">Judul Section</label><input class="form-input" id="wStgTtl"></div>
+            </div>
+            <div class="form-group"><label class="form-label">Deskripsi</label><input class="form-input" id="wStgDsc"></div>
+            <button class="btn btn-primary btn-sm mt-md" onclick="saveSectionHeaders('stages')">Simpan Header</button>
+            <div class="divider"></div>
+            <div class="flex-between mb-md"><label class="form-label" style="margin:0">Daftar Tahap</label><button class="btn btn-primary btn-sm" onclick="openStageModal()">+ Tambah Tahap</button></div>
+            <div class="table-container"><table class="table"><thead><tr><th>Urutan</th><th>Judul</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="wStagesTable"></tbody></table></div>
+          </div>
+        </div>
+
+        <!-- Panel: Pricing -->
+        <div class="editor-panel" id="panelPricing">
+          <div class="editor-panel-header" onclick="togglePanel('panelPricing')">
+            <div class="editor-panel-title">💰 Section Pricing</div><span class="editor-panel-toggle">▼</span>
+          </div>
+          <div class="editor-panel-body">
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Overline</label><input class="form-input" id="wPrcOvl"></div>
+              <div class="form-group"><label class="form-label">Judul Section</label><input class="form-input" id="wPrcTtl"></div>
+            </div>
+            <div class="form-group"><label class="form-label">Deskripsi</label><input class="form-input" id="wPrcDsc"></div>
+            <button class="btn btn-primary btn-sm mt-md" onclick="saveSectionHeaders('pricing')">Simpan Header</button>
+            <div class="divider"></div>
+            <div class="flex-between mb-md"><label class="form-label" style="margin:0">Daftar Paket</label><button class="btn btn-primary btn-sm" onclick="openPlanModal()">+ Tambah Paket</button></div>
+            <div class="table-container"><table class="table"><thead><tr><th>Nama</th><th>Harga</th><th>Durasi</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="wPlansTable"></tbody></table></div>
+          </div>
+        </div>
+
+        <!-- Panel: CTA -->
+        <div class="editor-panel" id="panelCta">
+          <div class="editor-panel-header" onclick="togglePanel('panelCta')">
+            <div class="editor-panel-title">📢 Section CTA</div><span class="editor-panel-toggle">▼</span>
+          </div>
+          <div class="editor-panel-body">
+            <div class="form-group"><label class="form-label">Judul</label><input class="form-input" id="wCtaTtl"></div>
+            <div class="form-group"><label class="form-label">Deskripsi</label><input class="form-input" id="wCtaDsc"></div>
+            <div class="form-group"><label class="form-label">Teks Tombol</label><input class="form-input" id="wCtaBtn"></div>
+            <button class="btn btn-primary btn-sm mt-md" onclick="saveCta()">Simpan CTA</button>
+          </div>
+        </div>
+
+        <!-- Panel: Footer -->
+        <div class="editor-panel" id="panelFooter">
+          <div class="editor-panel-header" onclick="togglePanel('panelFooter')">
+            <div class="editor-panel-title">📄 Footer</div><span class="editor-panel-toggle">▼</span>
+          </div>
+          <div class="editor-panel-body">
+            <div class="form-group"><label class="form-label">Deskripsi Footer</label><textarea class="form-textarea" id="wFtDesc" rows="2"></textarea></div>
+            <div class="form-group"><label class="form-label">Copyright</label><input class="form-input" id="wFtCopy"></div>
+            <button class="btn btn-primary btn-sm mt-md" onclick="saveFooter()">Simpan Footer</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- === STAGES === -->
+      <div class="page-view" id="view-stages">
+        <div class="flex-between mb-lg"><p class="text-muted text-sm" id="stagesCount">0 tahap</p><button class="btn btn-primary btn-sm" onclick="openStageModal()">+ Tambah Tahap</button></div>
+        <div class="table-container"><table class="table"><thead><tr><th>Urutan</th><th>Judul</th><th>Deskripsi</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="stagesTable"></tbody></table></div>
+      </div>
+
+      <!-- === VIDEOS === -->
+      <div class="page-view" id="view-videos">
+        <div class="flex-between mb-lg"><p class="text-muted text-sm" id="videosCount">0 video</p><button class="btn btn-primary btn-sm" onclick="openVideoModal()">+ Tambah Video</button></div>
+        <div class="table-container"><table class="table"><thead><tr><th>Tahap</th><th>Urutan</th><th>Judul</th><th>Durasi</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="videosTable"></tbody></table></div>
+      </div>
+
+      <!-- === MEMBERS === -->
+      <div class="page-view" id="view-members">
+        <div class="flex-between mb-lg"><p class="text-muted text-sm" id="membersCount">0 member</p></div>
+        <div class="table-container"><table class="table"><thead><tr><th>Nama</th><th>Email</th><th>Paket</th><th>Status</th><th>Bergabung</th><th>Aksi</th></tr></thead><tbody id="membersTable"></tbody></table></div>
+      </div>
+
+      <!-- === PLANS === -->
+      <div class="page-view" id="view-plans">
+        <div class="flex-between mb-lg"><p class="text-muted text-sm" id="plansCount">0 paket</p><button class="btn btn-primary btn-sm" onclick="openPlanModal()">+ Tambah Paket</button></div>
+        <div class="table-container"><table class="table"><thead><tr><th>Nama</th><th>Harga</th><th>Durasi</th><th>Akses</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="plansTable"></tbody></table></div>
+      </div>
+      
+      <!-- === PAYMENT === -->
+      <div class="page-view" id="view-payment">
+        <div class="editor-panel open" id="panelPayment">
+          <div class="editor-panel-header" onclick="togglePanel('panelPayment')">
+            <div class="editor-panel-title">💳 Pengaturan Pembayaran</div><span class="editor-panel-toggle">▼</span>
+          </div>
+          <div class="editor-panel-body">
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Nama Bank</label><input class="form-input" id="pBankName" placeholder="Contoh: Bank BCA"></div>
+              <div class="form-group"><label class="form-label">Pemilik Rekening</label><input class="form-input" id="pAccountHolder" placeholder="Nama Lengkap"></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Nomor Rekening</label><input class="form-input" id="pAccountNumber" placeholder="0000000000"></div>
+              <div class="form-group"><label class="form-label">WhatsApp Konfirmasi (628xxx)</label><input class="form-input" id="pWaNumber" placeholder="628123456789"></div>
+            </div>
+            <div class="form-group"><label class="form-label">Instruksi Pembayaran</label><textarea class="form-textarea" id="pInstructions" rows="3"></textarea></div>
+            <button class="btn btn-primary btn-sm mt-md" onclick="savePayment()">Simpan Pengaturan Pembayaran</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- STAGE MODAL -->
+<div class="modal-overlay" id="stageModal"><div class="modal modal-lg"><div class="modal-header"><h3 id="stageModalTitle">Tambah Tahap</h3><button class="modal-close" onclick="closeModal('stageModal')">&times;</button></div><div class="modal-body"><form id="stageForm" onsubmit="saveStage(event)"><input type="hidden" id="stageId"><div class="form-group"><label class="form-label">Judul</label><input type="text" class="form-input" id="stageTitle" required></div><div class="form-group"><label class="form-label">Deskripsi</label><textarea class="form-textarea" id="stageDesc"></textarea></div><div class="form-row"><div class="form-group"><label class="form-label">Urutan</label><input type="number" class="form-input" id="stageOrder" value="1" min="1"></div><div class="form-group"><label class="form-label">Thumbnail URL</label><input class="form-input" id="stageThumb"></div></div><div class="form-group"><label class="form-label" style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="stagePublished" checked> Publikasikan</label></div><div style="display:flex;justify-content:flex-end;gap:var(--space-md);margin-top:var(--space-md)"><button type="button" class="btn btn-ghost" onclick="closeModal('stageModal')">Batal</button><button type="submit" class="btn btn-primary">Simpan</button></div></form></div></div></div>
+
+<!-- VIDEO MODAL -->
+<div class="modal-overlay" id="videoModal"><div class="modal modal-lg"><div class="modal-header"><h3 id="videoModalTitle">Tambah Video</h3><button class="modal-close" onclick="closeModal('videoModal')">&times;</button></div><div class="modal-body"><form id="videoForm" onsubmit="saveVideo(event)"><input type="hidden" id="videoId"><div class="form-group"><label class="form-label">Tahap</label><select class="form-select" id="videoStage" required></select></div><div class="form-group"><label class="form-label">Judul</label><input type="text" class="form-input" id="videoTitle" required></div><div class="form-group"><label class="form-label">Deskripsi</label><textarea class="form-textarea" id="videoDesc"></textarea></div><div class="form-group"><label class="form-label">URL Video</label><input class="form-input" id="videoUrl" placeholder="https://youtube.com/watch?v=..."></div><div class="form-row"><div class="form-group"><label class="form-label">Durasi (detik)</label><input type="number" class="form-input" id="videoDuration" value="0" min="0"></div><div class="form-group"><label class="form-label">Urutan</label><input type="number" class="form-input" id="videoOrder" value="1" min="1"></div></div><div class="form-group"><label class="form-label" style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="videoPublished" checked> Publikasikan</label></div><div style="display:flex;justify-content:flex-end;gap:var(--space-md);margin-top:var(--space-md)"><button type="button" class="btn btn-ghost" onclick="closeModal('videoModal')">Batal</button><button type="submit" class="btn btn-primary">Simpan</button></div></form></div></div></div>
+
+<!-- PLAN MODAL -->
+<div class="modal-overlay" id="planModal">
+  <div class="modal modal-lg">
+    <div class="modal-header"><h3 id="planModalTitle">Tambah Paket</h3><button class="modal-close" onclick="closeModal('planModal')">&times;</button></div>
+    <div class="modal-body">
+      <form id="planForm" onsubmit="savePlan(event)">
+        <input type="hidden" id="planId">
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Nama</label><input type="text" class="form-input" id="planName" required></div>
+          <div class="form-group"><label class="form-label">Harga (IDR)</label><input type="number" class="form-input" id="planPrice" value="0" min="0" required></div>
+        </div>
+        <div class="form-group"><label class="form-label">Deskripsi</label><textarea class="form-textarea" id="planDesc" rows="2"></textarea></div>
+        <div class="form-group"><label class="form-label">Benefit (Tiap baris jadi 1 checklist)</label><textarea class="form-textarea" id="planFeatures" rows="4" placeholder="Akses Semua Materi&#10;Grup Diskusi Premium&#10;Sertifikat Kelulusan"></textarea></div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Durasi (hari)</label><input type="number" class="form-input" id="planDuration" value="30" min="1"></div>
+          <div class="form-group"><label class="form-label">Maks Tahap (kosong=semua)</label><input type="number" class="form-input" id="planMaxStage" min="1"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label" style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="planFeatured"> Highlight (Badge Populer)</label></div>
+          <div class="form-group"><label class="form-label" style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="planActive" checked> Aktif</label></div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:var(--space-md);margin-top:var(--space-md)"><button type="button" class="btn btn-ghost" onclick="closeModal('planModal')">Batal</button><button type="submit" class="btn btn-primary">Simpan</button></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- DELETE MODAL -->
+<div class="modal-overlay" id="deleteModal"><div class="modal" style="max-width:400px"><div class="modal-header"><h3>Hapus Data</h3><button class="modal-close" onclick="closeModal('deleteModal')">&times;</button></div><div class="modal-body"><p class="text-sm text-muted">Yakin ingin menghapus <strong id="deleteName"></strong>?</p></div><div class="modal-footer"><button class="btn btn-ghost" onclick="closeModal('deleteModal')">Batal</button><button class="btn btn-danger" id="deleteConfirmBtn">Hapus</button></div></div></div>
+
+<script src="js/config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/site-config.js"></script>
+<script>
+// ===== State =====
+let stages=[], videos=[], members=[], plans=[];
+
+function loadDemoData(){
+  stages=[{id:'1',title:'Dasar-Dasar Fundamental',description:'Pahami konsep dasar.',order_index:1,is_published:true},{id:'2',title:'Praktik & Penerapan',description:'Terapkan teori.',order_index:2,is_published:true},{id:'3',title:'Proyek & Studi Kasus',description:'Bangun proyek nyata.',order_index:3,is_published:false}];
+  videos=[{id:'v1',stage_id:'1',title:'Pengenalan Materi',duration_seconds:600,order_index:1,is_published:true,video_url:''},{id:'v2',stage_id:'1',title:'Konsep Utama',duration_seconds:900,order_index:2,is_published:true,video_url:''},{id:'v3',stage_id:'2',title:'Setup Environment',duration_seconds:480,order_index:1,is_published:true,video_url:''}];
+  members=[{id:'u1',full_name:'Budi Santoso',email:'budi@email.com',role:'member',created_at:'2026-01-15'},{id:'u2',full_name:'Siti Rahayu',email:'siti@email.com',role:'member',created_at:'2026-02-20'}];
+  plans=[{id:'p1',name:'Basic',description:'Untuk pemula',price:99000,duration_days:30,max_stage_access:3,is_active:true},{id:'p2',name:'Premium',description:'Akses penuh',price:199000,duration_days:30,max_stage_access:null,is_active:true}];
+}
+
+(async()=>{
+  if (window.supabaseClient){
+    const ok=await Auth.requireAdmin();
+    if(!ok)return;
+    await loadRemote();
+  }else{
+    loadDemoData();
+  }
+  renderOverview();
+  loadWebsiteEditor();
+})();
+
+async function loadRemote(){
+  try {
+    const[s,v,m,p]=await Promise.all([
+      window.supabaseClient.from('learn_stages').select('*').order('order_index'),
+      window.supabaseClient.from('learn_videos').select('*').order('order_index'),
+      window.supabaseClient.from('learn_profiles').select('*').order('created_at',{ascending:false}),
+      window.supabaseClient.from('learn_membership_plans').select('*').order('price')
+    ]);
+    if(s.error) throw new Error('Stages: ' + s.error.message);
+    if(v.error) throw new Error('Videos: ' + v.error.message);
+    if(m.error) throw new Error('Profiles: ' + m.error.message);
+    if(p.error) throw new Error('Plans: ' + p.error.message);
+    stages=s.data||[];videos=v.data||[];members=m.data||[];plans=p.data||[];
+  } catch(err){
+    console.error('Load Error:',err);
+    showToast('Gagal muat data: ' + (err.message || 'Error tidak diketahui'),'error');
+  }
+}
+
+// ===== Views =====
+function showView(name){
+  document.querySelectorAll('.page-view').forEach(v=>v.classList.remove('active'));
+  document.querySelectorAll('.sidebar-link').forEach(l=>l.classList.remove('active'));
+  const titles={overview:'Overview',website:'Edit Halaman',stages:'Tahapan',videos:'Video',members:'Member',plans:'Paket',payment:'Pengaturan Pembayaran'};
+  document.getElementById('pageTitle').textContent=titles[name]||'';
+  document.getElementById('view-'+name)?.classList.add('active');
+  document.querySelectorAll('.sidebar-link').forEach(l=>{if(l.getAttribute('onclick')?.includes(name))l.classList.add('active');});
+  if(name==='stages')renderStages();if(name==='videos')renderVideos();if(name==='members')renderMembers();if(name==='plans')renderPlans();
+  if(name==='website'){loadWebsiteEditor();renderWStages();renderWPlans();}
+  if(name==='payment')loadPaymentEditor();
+  toggleSidebar(false);
+}
+
+function renderOverview(){
+  document.getElementById('oStages').textContent=stages.length;
+  document.getElementById('oVideos').textContent=videos.length;
+  document.getElementById('oMembers').textContent=members.filter(m=>m.role==='member').length;
+  document.getElementById('oPlans').textContent=plans.length;
+}
+
+// ==========================================
+// WEBSITE EDITOR
+// ==========================================
+function loadWebsiteEditor(){
+  const c=SiteConfig.load();
+  const i=c.identity,h=c.hero,f=c.features,s=c.stages,p=c.pricing,ct=c.cta,ft=c.footer;
+  // Identity
+  document.getElementById('wSiteName').value=i.siteName||'';
+  document.getElementById('wCsWa').value=i.csWhatsapp||'';
+  document.getElementById('wLogoIcon').value=i.logoIcon||'';
+  document.getElementById('wLogoText').value=i.logoText||'';
+  document.getElementById('wFavicon').value=i.favicon||'';
+  document.getElementById('wAddress').value=i.address||'';
+  // Hero
+  document.getElementById('wHeroBadge').value=h.badge||'';
+  document.getElementById('wHeroTitle').value=h.title||'';
+  document.getElementById('wHeroHighlight').value=h.titleHighlight||'';
+  document.getElementById('wHeroDesc').value=h.description||'';
+  document.getElementById('wHeroBtnP').value=h.btnPrimary||'';
+  document.getElementById('wHeroBtnS').value=h.btnSecondary||'';
+  document.getElementById('wS1V').value=h.stat1Value||'';document.getElementById('wS1L').value=h.stat1Label||'';
+  document.getElementById('wS2V').value=h.stat2Value||'';document.getElementById('wS2L').value=h.stat2Label||'';
+  document.getElementById('wS3V').value=h.stat3Value||'';document.getElementById('wS3L').value=h.stat3Label||'';
+  // Features section
+  document.getElementById('wFeatOvl').value=f.overline||'';
+  document.getElementById('wFeatTtl').value=f.title||'';
+  document.getElementById('wFeatDsc').value=f.description||'';
+  renderFeatureEditors(f.items||[]);
+  // Stages headers
+  document.getElementById('wStgOvl').value=s.overline||'';
+  document.getElementById('wStgTtl').value=s.title||'';
+  document.getElementById('wStgDsc').value=s.description||'';
+  // Pricing headers
+  document.getElementById('wPrcOvl').value=p.overline||'';
+  document.getElementById('wPrcTtl').value=p.title||'';
+  document.getElementById('wPrcDsc').value=p.description||'';
+  // CTA
+  document.getElementById('wCtaTtl').value=ct.title||'';
+  document.getElementById('wCtaDsc').value=ct.description||'';
+  document.getElementById('wCtaBtn').value=ct.btnText||'';
+  // Footer
+  document.getElementById('wFtDesc').value=ft.description||'';
+  document.getElementById('wFtCopy').value=ft.copyright||'';
+}
+
+function renderFeatureEditors(items){
+  const colors=['purple','blue','green','orange'];
+  document.getElementById('featureEditorGrid').innerHTML=items.map((f,i)=>`
+    <div class="feature-editor-card">
+      <div class="form-group"><label class="form-label">Icon ${i+1}</label><input class="form-input" id="wFI${i}" value="${f.icon||''}" style="font-size:1.2rem;"></div>
+      <div class="form-group"><label class="form-label">Warna</label><select class="form-select" id="wFC${i}"><option value="purple" ${f.colorClass==='purple'?'selected':''}>Purple</option><option value="blue" ${f.colorClass==='blue'?'selected':''}>Blue</option><option value="green" ${f.colorClass==='green'?'selected':''}>Green</option><option value="orange" ${f.colorClass==='orange'?'selected':''}>Orange</option></select></div>
+      <div class="form-group"><label class="form-label">Judul</label><input class="form-input" id="wFT${i}" value="${f.title||''}"></div>
+      <div class="form-group"><label class="form-label">Deskripsi</label><textarea class="form-textarea" id="wFD${i}" rows="2">${f.description||''}</textarea></div>
+    </div>`).join('');
+}
+
+function saveIdentity(){
+  SiteConfig.saveSection('identity',{
+    siteName:document.getElementById('wSiteName').value,
+    csWhatsapp:document.getElementById('wCsWa').value,
+    logoIcon:document.getElementById('wLogoIcon').value,
+    logoText:document.getElementById('wLogoText').value,
+    favicon:document.getElementById('wFavicon').value,
+    address:document.getElementById('wAddress').value,
+  });
+  showToast('Identitas berhasil disimpan','success');
+}
+
+function saveHero(){
+  SiteConfig.saveSection('hero',{
+    badge:document.getElementById('wHeroBadge').value,
+    title:document.getElementById('wHeroTitle').value,
+    titleHighlight:document.getElementById('wHeroHighlight').value,
+    description:document.getElementById('wHeroDesc').value,
+    btnPrimary:document.getElementById('wHeroBtnP').value,
+    btnSecondary:document.getElementById('wHeroBtnS').value,
+    stat1Value:document.getElementById('wS1V').value,stat1Label:document.getElementById('wS1L').value,
+    stat2Value:document.getElementById('wS2V').value,stat2Label:document.getElementById('wS2L').value,
+    stat3Value:document.getElementById('wS3V').value,stat3Label:document.getElementById('wS3L').value,
+  });
+  showToast('Hero berhasil disimpan','success');
+}
+
+function saveFeatures(){
+  const items=[];
+  for(let i=0;i<4;i++){
+    items.push({
+      icon:document.getElementById('wFI'+i)?.value||'',
+      colorClass:document.getElementById('wFC'+i)?.value||'purple',
+      title:document.getElementById('wFT'+i)?.value||'',
+      description:document.getElementById('wFD'+i)?.value||'',
+    });
+  }
+  SiteConfig.saveSection('features',{
+    overline:document.getElementById('wFeatOvl').value,
+    title:document.getElementById('wFeatTtl').value,
+    description:document.getElementById('wFeatDsc').value,
+    items
+  });
+  showToast('Fitur berhasil disimpan','success');
+}
+
+function saveSectionHeaders(type){
+  if(type==='stages'){
+    SiteConfig.saveSection('stages',{overline:document.getElementById('wStgOvl').value,title:document.getElementById('wStgTtl').value,description:document.getElementById('wStgDsc').value});
+  }else{
+    SiteConfig.saveSection('pricing',{overline:document.getElementById('wPrcOvl').value,title:document.getElementById('wPrcTtl').value,description:document.getElementById('wPrcDsc').value});
+  }
+  showToast('Section headers berhasil disimpan','success');
+}
+
+function saveCta(){
+  SiteConfig.saveSection('cta',{title:document.getElementById('wCtaTtl').value,description:document.getElementById('wCtaDsc').value,btnText:document.getElementById('wCtaBtn').value});
+  showToast('CTA berhasil disimpan','success');
+}
+
+function saveFooter(){
+  SiteConfig.saveSection('footer',{description:document.getElementById('wFtDesc').value,copyright:document.getElementById('wFtCopy').value});
+  showToast('Footer berhasil disimpan','success');
+}
+
+function loadPaymentEditor(){
+  const c = SiteConfig.getSection('payment');
+  document.getElementById('pBankName').value = c.bankName || '';
+  document.getElementById('pAccountHolder').value = c.accountHolder || '';
+  document.getElementById('pAccountNumber').value = c.accountNumber || '';
+  document.getElementById('pWaNumber').value = c.waNumber || '';
+  document.getElementById('pInstructions').value = c.instructions || '';
+}
+
+function savePayment(){
+  SiteConfig.saveSection('payment', {
+    bankName: document.getElementById('pBankName').value,
+    accountHolder: document.getElementById('pAccountHolder').value,
+    accountNumber: document.getElementById('pAccountNumber').value,
+    waNumber: document.getElementById('pWaNumber').value,
+    instructions: document.getElementById('pInstructions').value
+  });
+  showToast('Pengaturan pembayaran berhasil disimpan', 'success');
+}
+
+function togglePanel(id){document.getElementById(id).classList.toggle('open');}
+
+// Inline CRUD tables for Website Editor panels
+function renderWStages(){
+  const tb=document.getElementById('wStagesTable');if(!tb)return;
+  tb.innerHTML=stages.map(s=>`<tr><td>${s.order_index}</td><td><strong style="color:var(--text-primary)">${s.title}</strong></td><td>${s.is_published?'<span class="badge badge-success">Published</span>':'<span class="badge badge-warning">Draft</span>'}</td><td><div class="flex" style="gap:6px"><button class="btn-icon" onclick="editStage('${s.id}')">✏️</button><button class="btn-icon" onclick="confirmDelete('stage','${s.id}','${s.title}')">🗑️</button></div></td></tr>`).join('')||'<tr><td colspan="4" class="text-center text-muted" style="padding:20px">Belum ada tahap</td></tr>';
+}
+function renderWPlans(){
+  const tb=document.getElementById('wPlansTable');if(!tb)return;
+  tb.innerHTML=plans.map(p=>`<tr><td><strong style="color:var(--text-primary)">${p.name}</strong></td><td>${formatPrice(p.price)}</td><td>${p.duration_days} hari</td><td>${p.is_active?'<span class="badge badge-success">Aktif</span>':'<span class="badge badge-error">Nonaktif</span>'}</td><td><div class="flex" style="gap:6px"><button class="btn-icon" onclick="editPlan('${p.id}')">✏️</button><button class="btn-icon" onclick="confirmDelete('plan','${p.id}','${p.name}')">🗑️</button></div></td></tr>`).join('')||'<tr><td colspan="5" class="text-center text-muted" style="padding:20px">Belum ada paket</td></tr>';
+}
+
+// ==========================================
+// STAGES CRUD
+// ==========================================
+function renderStages(){
+  document.getElementById('stagesCount').textContent=stages.length+' tahap';
+  document.getElementById('stagesTable').innerHTML=stages.map(s=>`<tr><td>${s.order_index}</td><td><strong style="color:var(--text-primary)">${s.title}</strong></td><td>${(s.description||'').substring(0,50)}</td><td>${s.is_published?'<span class="badge badge-success">Published</span>':'<span class="badge badge-warning">Draft</span>'}</td><td><div class="flex" style="gap:6px"><button class="btn-icon" onclick="editStage('${s.id}')">✏️</button><button class="btn-icon" onclick="confirmDelete('stage','${s.id}','${s.title}')">🗑️</button></div></td></tr>`).join('')||'<tr><td colspan="5" class="text-center text-muted" style="padding:32px">Belum ada tahap</td></tr>';
+}
+function openStageModal(d){
+  document.getElementById('stageModalTitle').textContent=d?'Edit Tahap':'Tambah Tahap';
+  document.getElementById('stageId').value=d?.id||'';document.getElementById('stageTitle').value=d?.title||'';document.getElementById('stageDesc').value=d?.description||'';document.getElementById('stageOrder').value=d?.order_index||(stages.length+1);document.getElementById('stageThumb').value=d?.thumbnail_url||'';document.getElementById('stagePublished').checked=d?d.is_published:true;
+  openModal('stageModal');
+}
+function editStage(id){openStageModal(stages.find(s=>s.id===id));}
+async function saveStage(e){
+  e.preventDefault();const id=document.getElementById('stageId').value;
+  const p={title:document.getElementById('stageTitle').value,description:document.getElementById('stageDesc').value,order_index:parseInt(document.getElementById('stageOrder').value),thumbnail_url:document.getElementById('stageThumb').value,is_published:document.getElementById('stagePublished').checked};
+  try {
+    if (window.supabaseClient){
+      let res;
+      if(id){res=await window.supabaseClient.from('learn_stages').update(p).eq('id',id);}
+      else{res=await window.supabaseClient.from('learn_stages').insert(p);}
+      if(res.error) throw res.error;
+      await loadRemote();
+    }else{
+      if(id){const i=stages.findIndex(s=>s.id===id);if(i>=0)stages[i]={...stages[i],...p};}
+      else{stages.push({id:'s'+Date.now(),...p});}
+    }
+    closeModal('stageModal');renderStages();renderWStages();renderOverview();
+    showToast(id?'Tahap diperbarui':'Tahap ditambahkan','success');
+  } catch(err){
+    console.error('Save Stage Error:',err);
+    showToast(err.message||'Gagal menyimpan tahap','error');
+  }
+}
+
+// ==========================================
+// VIDEOS CRUD
+// ==========================================
+function renderVideos(){
+  document.getElementById('videosCount').textContent=videos.length+' video';
+  document.getElementById('videosTable').innerHTML=videos.map(v=>{const st=stages.find(s=>s.id===v.stage_id);return`<tr><td><span class="badge badge-primary">${st?.title||'-'}</span></td><td>${v.order_index}</td><td><strong style="color:var(--text-primary)">${v.title}</strong></td><td>${formatDuration(v.duration_seconds||0)}</td><td>${v.is_published?'<span class="badge badge-success">Published</span>':'<span class="badge badge-warning">Draft</span>'}</td><td><div class="flex" style="gap:6px"><button class="btn-icon" onclick="editVideo('${v.id}')">✏️</button><button class="btn-icon" onclick="confirmDelete('video','${v.id}','${v.title}')">🗑️</button></div></td></tr>`;}).join('')||'<tr><td colspan="6" class="text-center text-muted" style="padding:32px">Belum ada video</td></tr>';
+}
+function openVideoModal(d){
+  document.getElementById('videoModalTitle').textContent=d?'Edit Video':'Tambah Video';document.getElementById('videoId').value=d?.id||'';
+  document.getElementById('videoStage').innerHTML=stages.map(s=>`<option value="${s.id}" ${d?.stage_id===s.id?'selected':''}>${s.title}</option>`).join('');
+  document.getElementById('videoTitle').value=d?.title||'';document.getElementById('videoDesc').value=d?.description||'';document.getElementById('videoUrl').value=d?.video_url||'';document.getElementById('videoDuration').value=d?.duration_seconds||0;document.getElementById('videoOrder').value=d?.order_index||1;document.getElementById('videoPublished').checked=d?d.is_published:true;
+  openModal('videoModal');
+}
+function editVideo(id){openVideoModal(videos.find(v=>v.id===id));}
+async function saveVideo(e){
+  e.preventDefault();const id=document.getElementById('videoId').value;
+  const p={stage_id:document.getElementById('videoStage').value,title:document.getElementById('videoTitle').value,description:document.getElementById('videoDesc').value,video_url:document.getElementById('videoUrl').value,duration_seconds:parseInt(document.getElementById('videoDuration').value),order_index:parseInt(document.getElementById('videoOrder').value),is_published:document.getElementById('videoPublished').checked};
+  try {
+    if (window.supabaseClient){
+      let res;
+      if(id){res=await window.supabaseClient.from('learn_videos').update(p).eq('id',id);}
+      else{res=await window.supabaseClient.from('learn_videos').insert(p);}
+      if(res.error) throw res.error;
+      await loadRemote();
+    }else{
+      if(id){const i=videos.findIndex(v=>v.id===id);if(i>=0)videos[i]={...videos[i],...p};}
+      else{videos.push({id:'v'+Date.now(),...p});}
+    }
+    closeModal('videoModal');renderVideos();renderOverview();
+    showToast(id?'Video diperbarui':'Video ditambahkan','success');
+  } catch(err){
+    console.error('Save Video Error:',err);
+    showToast(err.message||'Gagal menyimpan video','error');
+  }
+}
+
+// ==========================================
+// MEMBERS & PLANS
+// ==========================================
+function renderMembers(){
+  document.getElementById('membersCount').textContent=members.length+' member';
+  document.getElementById('membersTable').innerHTML=members.map(m=>{
+    const isApproved = m.is_approved || m.role === 'admin';
+    const statusBadge = isApproved ? '<span class="badge badge-success">Aktif</span>' : '<span class="badge badge-warning">Pending</span>';
+    const approveBtn = (!isApproved && m.role !== 'admin') ? `<button class="btn btn-primary btn-xs" onclick="approveMember('${m.id}')">Approve</button>` : '';
+    return `<tr><td><strong style="color:var(--text-primary)">${m.full_name||'-'}</strong></td><td>${m.email||'-'}</td><td><span class="badge badge-info">${m.pending_plan||'-'}</span></td><td>${statusBadge}</td><td>${m.created_at?formatDate(m.created_at):'-'}</td><td>${approveBtn}</td></tr>`;
+  }).join('')||'<tr><td colspan="6" class="text-center text-muted" style="padding:32px">Belum ada member</td></tr>';
+}
+
+async function approveMember(id){
+  if(!confirm('Setujui member ini?')) return;
+  try {
+    if(window.supabaseClient){
+      const {error} = await window.supabaseClient.from('learn_profiles').update({is_approved:true}).eq('id',id);
+      if(error) throw error;
+      await loadRemote();
+    } else {
+      const idx = members.findIndex(m=>m.id===id);
+      if(idx>=0) members[idx].is_approved = true;
+    }
+    renderMembers();
+    showToast('Member berhasil disetujui','success');
+  } catch(err){
+     console.error('Approve Error:', err);
+     showToast(err.message || 'Gagal menyetujui member','error');
+  }
+}
+function renderPlans(){
+  document.getElementById('plansCount').textContent=plans.length+' paket';
+  document.getElementById('plansTable').innerHTML=plans.map(p=>`<tr><td><strong style="color:var(--text-primary)">${p.name}</strong></td><td>${formatPrice(p.price)}</td><td>${p.duration_days} hari</td><td>${p.max_stage_access||'Semua'}</td><td>${p.is_active?'<span class="badge badge-success">Aktif</span>':'<span class="badge badge-error">Nonaktif</span>'}</td><td><div class="flex" style="gap:6px"><button class="btn-icon" onclick="editPlan('${p.id}')">✏️</button><button class="btn-icon" onclick="confirmDelete('plan','${p.id}','${p.name}')">🗑️</button></div></td></tr>`).join('')||'<tr><td colspan="6" class="text-center text-muted" style="padding:32px">Belum ada paket</td></tr>';
+}
+function openPlanModal(d){
+  document.getElementById('planModalTitle').textContent=d?'Edit Paket':'Tambah Paket';document.getElementById('planId').value=d?.id||'';
+  document.getElementById('planName').value=d?.name||'';document.getElementById('planDesc').value=d?.description||'';document.getElementById('planPrice').value=d?.price||0;document.getElementById('planDuration').value=d?.duration_days||30;document.getElementById('planMaxStage').value=d?.max_stage_access||'';document.getElementById('planActive').checked=d?d.is_active:true;
+  document.getElementById('planFeatures').value=d?.features ? d.features.join('\n') : '';
+  document.getElementById('planFeatured').checked=d?.featured||false;
+  openModal('planModal');
+}
+function editPlan(id){openPlanModal(plans.find(p=>p.id===id));}
+async function savePlan(e){
+  e.preventDefault();const id=document.getElementById('planId').value;const ms=document.getElementById('planMaxStage').value;
+  const rawFeatures=document.getElementById('planFeatures').value.split('\n').map(l=>l.trim()).filter(Boolean);
+  const p={name:document.getElementById('planName').value,description:document.getElementById('planDesc').value,features:rawFeatures.length>0?rawFeatures:null,featured:document.getElementById('planFeatured').checked,price:parseInt(document.getElementById('planPrice').value),duration_days:parseInt(document.getElementById('planDuration').value),max_stage_access:ms?parseInt(ms):null,is_active:document.getElementById('planActive').checked};
+  try {
+    if (window.supabaseClient){
+      let res;
+      if(id){res=await window.supabaseClient.from('learn_membership_plans').update(p).eq('id',id);}
+      else{res=await window.supabaseClient.from('learn_membership_plans').insert(p);}
+      if(res.error) throw res.error;
+      await loadRemote();
+    }else{
+      if(id){const i=plans.findIndex(x=>x.id===id);if(i>=0)plans[i]={...plans[i],...p};}
+      else{plans.push({id:'p'+Date.now(),...p});}
+    }
+    closeModal('planModal');renderPlans();renderWPlans();renderOverview();
+    showToast(id?'Paket diperbarui':'Paket ditambahkan','success');
+  } catch(err){
+    console.error('Save Plan Error:',err);
+    showToast(err.message||'Gagal menyimpan paket','error');
+  }
+}
+
+// ===== DELETE =====
+let deleteTarget={};
+function confirmDelete(t,id,n){deleteTarget={type:t,id};document.getElementById('deleteName').textContent=n;document.getElementById('deleteConfirmBtn').onclick=()=>execDelete();openModal('deleteModal');}
+async function execDelete(){
+  const{type,id}=deleteTarget;
+  try {
+    if (window.supabaseClient){
+      const tb=type==='stage'?'learn_stages':type==='video'?'learn_videos':'learn_membership_plans';
+      const res=await window.supabaseClient.from(tb).delete().eq('id',id);
+      if(res.error) throw res.error;
+      await loadRemote();
+    }else{
+      if(type==='stage')stages=stages.filter(s=>s.id!==id);
+      if(type==='video')videos=videos.filter(v=>v.id!==id);
+      if(type==='plan')plans=plans.filter(p=>p.id!==id);
+    }
+    closeModal('deleteModal');
+    if(type==='stage'){renderStages();renderWStages();}
+    if(type==='video')renderVideos();
+    if(type==='plan'){renderPlans();renderWPlans();}
+    renderOverview();showToast('Data dihapus','success');
+  } catch(err){
+    console.error('Delete Error:',err);
+    showToast(err.message||'Gagal menghapus data','error');
+  }
+}
+
+// ===== Helpers =====
+function openModal(id){document.getElementById(id).classList.add('active');}
+function closeModal(id){document.getElementById(id).classList.remove('active');}
+document.querySelectorAll('.modal-overlay').forEach(el=>{el.addEventListener('click',e=>{if(e.target===el)closeModal(el.id);});});
+function toggleSidebar(force){const sb=document.getElementById('sidebar'),ov=document.getElementById('sidebarOverlay');const a=force!==undefined?force:!sb.classList.contains('active');sb.classList.toggle('active',a);ov.classList.toggle('active',a);}
+</script>
+</body>
+</html>

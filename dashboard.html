@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — LearnFlow</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div class="layout-sidebar">
+  <!-- SIDEBAR OVERLAY (mobile) -->
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="index.html" class="sidebar-brand">
+        <span class="brand-icon">▶</span>
+        LearnFlow
+      </a>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Menu</div>
+        <a href="#" class="sidebar-link active" onclick="showView('overview')">
+          <span class="link-icon">📊</span> Overview
+        </a>
+        <a href="#" class="sidebar-link" onclick="showView('stages')">
+          <span class="link-icon">📚</span> Tahapan Belajar
+        </a>
+        <a href="#" class="sidebar-link" onclick="showView('profile')">
+          <span class="link-icon">👤</span> Profil Saya
+        </a>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-user-avatar" id="userAvatar">M</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name" id="userName">Member</div>
+          <div class="sidebar-user-role">Member</div>
+        </div>
+      </div>
+      <button class="btn btn-ghost btn-sm" style="width:100%;margin-top:8px;" onclick="Auth.logout()">Keluar</button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+    <header class="main-header">
+      <div class="flex" style="gap:var(--space-md);align-items:center;">
+        <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+        <h1 id="pageTitle">Overview</h1>
+      </div>
+      <div id="membershipBadge"></div>
+    </header>
+
+    <div class="main-body">
+      <!-- === OVERVIEW VIEW === -->
+      <div class="page-view active" id="view-overview">
+        <div class="grid-3" id="overviewStats">
+          <div class="stat-card">
+            <div class="stat-icon" style="background:rgba(124,58,237,0.15);color:var(--primary-light);">📚</div>
+            <div class="stat-value" id="statStages">0</div>
+            <div class="stat-label">Total Tahap</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background:rgba(16,185,129,0.15);color:var(--success);">✓</div>
+            <div class="stat-value" id="statCompleted">0</div>
+            <div class="stat-label">Video Selesai</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background:rgba(59,130,246,0.15);color:var(--accent-light);">📊</div>
+            <div class="stat-value" id="statProgress">0%</div>
+            <div class="stat-label">Progress</div>
+          </div>
+        </div>
+
+        <h2 style="margin:var(--space-xl) 0 var(--space-md);font-size:1.15rem;">Lanjutkan Belajar</h2>
+        <div class="grid-2" id="recentStages">
+          <div class="empty-state">
+            <div class="empty-icon">📖</div>
+            <p>Belum ada progress. Mulai belajar sekarang!</p>
+            <button class="btn btn-primary btn-sm mt-md" onclick="showView('stages')">Lihat Tahapan</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- === STAGES LIST VIEW === -->
+      <div class="page-view" id="view-stages">
+        <div class="grid-2" id="stagesList">
+          <!-- Stage cards rendered by JS -->
+        </div>
+      </div>
+
+      <!-- === VIDEO PLAYER VIEW === -->
+      <div class="page-view" id="view-video">
+        <div style="display:grid;grid-template-columns:1fr 340px;gap:var(--space-xl);">
+          <div>
+            <div class="video-container" id="videoPlayer">
+              <div class="video-placeholder">
+                <div class="play-icon">▶</div>
+                <p>Pilih video untuk mulai</p>
+              </div>
+            </div>
+            <div style="margin-top:var(--space-lg);">
+              <h2 id="videoTitle" style="font-size:1.2rem;font-weight:700;">Pilih Video</h2>
+              <p id="videoDesc" class="text-muted text-sm mt-sm"></p>
+            </div>
+            <div style="margin-top:var(--space-md);display:flex;gap:var(--space-md);">
+              <button class="btn btn-primary btn-sm" id="markCompleteBtn" onclick="markVideoComplete()" style="display:none;">
+                ✓ Tandai Selesai
+              </button>
+              <button class="btn btn-ghost btn-sm" onclick="showView('stages')">← Kembali</button>
+            </div>
+          </div>
+          <div>
+            <h3 style="font-size:0.9rem;font-weight:700;margin-bottom:var(--space-md);" id="videoListTitle">Video dalam Tahap</h3>
+            <ul class="video-list" id="videoList"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- === PROFILE VIEW === -->
+      <div class="page-view" id="view-profile">
+        <div class="card" style="max-width:600px;">
+          <h3 style="margin-bottom:var(--space-lg);">Profil Saya</h3>
+          <form id="profileForm" onsubmit="saveProfile(event)">
+            <div class="form-group">
+              <label class="form-label">Nama Lengkap</label>
+              <input type="text" class="form-input" id="profileName">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-input" id="profileEmail" disabled>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Status Membership</label>
+              <div id="profileMembership" class="text-muted text-sm">-</div>
+            </div>
+            <button type="submit" class="btn btn-primary">Simpan</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/auth.js"></script>
+<script>
+  // --- State ---
+  let currentUser = null;
+  let currentProfile = null;
+  let allStages = [];
+  let allVideos = [];
+  let userProgress = [];
+  let currentVideoId = null;
+  let currentStageId = null;
+
+  // --- Init ---
+  (async () => {
+    const ok = await Auth.requireAuth();
+    if (!ok) return;
+    currentUser = await Auth.getUser();
+    currentProfile = await Auth.getProfile();
+
+    // Update sidebar
+    if (currentProfile) {
+      document.getElementById('userName').textContent = currentProfile.full_name || currentUser.email;
+      document.getElementById('userAvatar').textContent = (currentProfile.full_name || 'M')[0].toUpperCase();
+    }
+
+    await loadData();
+    renderOverview();
+  })();
+
+  // --- Data Loading ---
+  async function loadData() {
+    if (!window.supabaseClient) {
+      // Demo data when Supabase not configured
+      allStages = [
+        { id: '1', title: 'Dasar-Dasar Fundamental', description: 'Pahami konsep dasar yang menjadi fondasi.', order_index: 1, is_published: true },
+        { id: '2', title: 'Praktik & Penerapan', description: 'Terapkan teori ke dalam praktik nyata.', order_index: 2, is_published: true },
+        { id: '3', title: 'Proyek & Studi Kasus', description: 'Bangun proyek nyata dari industri.', order_index: 3, is_published: true },
+      ];
+      allVideos = [
+        { id: 'v1', stage_id: '1', title: 'Pengenalan Materi', description: 'Video perkenalan konsep dasar.', duration_seconds: 600, order_index: 1, video_url: '' },
+        { id: 'v2', stage_id: '1', title: 'Konsep Utama', description: 'Penjelasan konsep-konsep utama.', duration_seconds: 900, order_index: 2, video_url: '' },
+        { id: 'v3', stage_id: '1', title: 'Latihan Dasar', description: 'Latihan pertama untuk pemula.', duration_seconds: 720, order_index: 3, video_url: '' },
+        { id: 'v4', stage_id: '2', title: 'Setup Environment', description: 'Persiapan tools dan environment.', duration_seconds: 480, order_index: 1, video_url: '' },
+        { id: 'v5', stage_id: '2', title: 'Praktik Pertama', description: 'Praktik langsung step by step.', duration_seconds: 1200, order_index: 2, video_url: '' },
+        { id: 'v6', stage_id: '3', title: 'Proyek Mini', description: 'Membangun proyek sederhana.', duration_seconds: 1800, order_index: 1, video_url: '' },
+      ];
+      userProgress = [];
+      return;
+    }
+    const [stageRes, videoRes, progressRes] = await Promise.all([
+      window.supabaseClient.from('learn_stages').select('*').eq('is_published', true).order('order_index'),
+      window.supabaseClient.from('learn_videos').select('*').eq('is_published', true).order('order_index'),
+      window.supabaseClient.from('learn_user_progress').select('*').eq('user_id', currentUser.id),
+    ]);
+    allStages = stageRes.data || [];
+    allVideos = videoRes.data || [];
+    userProgress = progressRes.data || [];
+  }
+
+  // --- Render Overview ---
+  function renderOverview() {
+    const totalVideos = allVideos.length;
+    const completed = userProgress.filter(p => p.is_completed).length;
+    const pct = totalVideos > 0 ? Math.round((completed / totalVideos) * 100) : 0;
+    document.getElementById('statStages').textContent = allStages.length;
+    document.getElementById('statCompleted').textContent = completed;
+    document.getElementById('statProgress').textContent = pct + '%';
+  }
+
+  // --- Views ---
+  function showView(name) {
+    document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active'));
+    document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+
+    const titles = { overview: 'Overview', stages: 'Tahapan Belajar', video: 'Video Player', profile: 'Profil Saya' };
+    document.getElementById('pageTitle').textContent = titles[name] || '';
+
+    const view = document.getElementById('view-' + name);
+    if (view) view.classList.add('active');
+
+    // Highlight sidebar
+    const links = document.querySelectorAll('.sidebar-link');
+    links.forEach(l => {
+      if (l.getAttribute('onclick')?.includes(name)) l.classList.add('active');
+    });
+
+    if (name === 'stages') renderStages();
+    if (name === 'profile') renderProfile();
+    toggleSidebar(false);
+  }
+
+  // --- Render Stages ---
+  function renderStages() {
+    const container = document.getElementById('stagesList');
+    if (allStages.length === 0) {
+      container.innerHTML = '<div class="empty-state"><div class="empty-icon">📚</div><p>Belum ada tahap tersedia.</p></div>';
+      return;
+    }
+    container.innerHTML = allStages.map((s, i) => {
+      const videos = allVideos.filter(v => v.stage_id === s.id);
+      const completed = videos.filter(v => userProgress.find(p => p.video_id === v.id && p.is_completed)).length;
+      const pct = videos.length > 0 ? Math.round((completed / videos.length) * 100) : 0;
+      const gradients = [
+        'linear-gradient(135deg, rgba(124,58,237,0.3), rgba(59,130,246,0.2))',
+        'linear-gradient(135deg, rgba(59,130,246,0.3), rgba(16,185,129,0.2))',
+        'linear-gradient(135deg, rgba(16,185,129,0.3), rgba(245,158,11,0.2))',
+        'linear-gradient(135deg, rgba(245,158,11,0.3), rgba(239,68,68,0.2))',
+      ];
+      const icons = ['📖', '🔧', '🚀', '💡', '🎯', '🏆'];
+      return `
+        <div class="stage-card" onclick="openStage('${s.id}')">
+          <div class="stage-card-thumb" style="background:${gradients[i % gradients.length]}">
+            ${icons[i % icons.length]}
+            <span class="stage-number">Tahap ${i + 1}</span>
+          </div>
+          <div class="stage-card-body">
+            <h3 class="stage-card-title">${s.title}</h3>
+            <div class="stage-card-meta">
+              <span>🎬 ${videos.length} Video</span>
+            </div>
+            <div class="stage-card-progress">
+              <div class="progress-text"><span>${completed}/${videos.length} selesai</span><span>${pct}%</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  // --- Open Stage → Video Player ---
+  function openStage(stageId) {
+    currentStageId = stageId;
+    const stage = allStages.find(s => s.id === stageId);
+    const videos = allVideos.filter(v => v.stage_id === stageId).sort((a, b) => a.order_index - b.order_index);
+    if (!stage || videos.length === 0) return;
+
+    document.getElementById('videoListTitle').textContent = stage.title;
+    renderVideoList(videos);
+    playVideo(videos[0].id, videos);
+    showView('video');
+  }
+
+  function renderVideoList(videos) {
+    const container = document.getElementById('videoList');
+    container.innerHTML = videos.map((v, i) => {
+      const done = userProgress.find(p => p.video_id === v.id && p.is_completed);
+      return `
+        <li class="video-item ${v.id === currentVideoId ? 'active' : ''} ${done ? 'completed' : ''}" onclick="playVideo('${v.id}')">
+          <div class="video-item-number">${done ? '✓' : i + 1}</div>
+          <div class="video-item-info">
+            <div class="video-item-title">${v.title}</div>
+            <div class="video-item-duration">⏱ ${formatDuration(v.duration_seconds || 0)}</div>
+          </div>
+        </li>`;
+    }).join('');
+  }
+
+  function playVideo(videoId) {
+    currentVideoId = videoId;
+    const video = allVideos.find(v => v.id === videoId);
+    if (!video) return;
+
+    document.getElementById('videoTitle').textContent = video.title;
+    document.getElementById('videoDesc').textContent = video.description || '';
+
+    const player = document.getElementById('videoPlayer');
+    if (video.video_url) {
+      // Support YouTube embed
+      if (video.video_url.includes('youtube') || video.video_url.includes('youtu.be')) {
+        const ytId = video.video_url.match(/(?:v=|\/)([\w-]{11})/)?.[1];
+        player.innerHTML = `<iframe src="https://www.youtube.com/embed/${ytId}" allowfullscreen></iframe>`;
+      } else {
+        player.innerHTML = `<video src="${video.video_url}" controls></video>`;
+      }
+    } else {
+      player.innerHTML = `<div class="video-placeholder"><div class="play-icon">▶</div><p>Video belum tersedia</p></div>`;
+    }
+
+    const done = userProgress.find(p => p.video_id === videoId && p.is_completed);
+    const btn = document.getElementById('markCompleteBtn');
+    btn.style.display = done ? 'none' : 'inline-flex';
+    btn.textContent = '✓ Tandai Selesai';
+
+    // Re-render video list to update active state
+    const videos = allVideos.filter(v => v.stage_id === currentStageId).sort((a, b) => a.order_index - b.order_index);
+    renderVideoList(videos);
+  }
+
+  async function markVideoComplete() {
+    if (!currentVideoId) return;
+    const btn = document.getElementById('markCompleteBtn');
+    btn.textContent = 'Menyimpan...';
+
+    if (window.supabaseClient) {
+      await window.supabaseClient.from('learn_user_progress').upsert({
+        user_id: currentUser.id,
+        video_id: currentVideoId,
+        is_completed: true,
+        completed_at: new Date().toISOString()
+      }, { onConflict: 'user_id,video_id' });
+      const { data } = await window.supabaseClient.from('learn_user_progress').select('*').eq('user_id', currentUser.id);
+      userProgress = data || [];
+    } else {
+      userProgress.push({ video_id: currentVideoId, is_completed: true });
+    }
+
+    showToast('Video ditandai selesai!', 'success');
+    btn.style.display = 'none';
+    renderOverview();
+    const videos = allVideos.filter(v => v.stage_id === currentStageId).sort((a, b) => a.order_index - b.order_index);
+    renderVideoList(videos);
+  }
+
+  // --- Profile ---
+  function renderProfile() {
+    document.getElementById('profileName').value = currentProfile?.full_name || '';
+    document.getElementById('profileEmail').value = currentUser?.email || '';
+  }
+
+  async function saveProfile(e) {
+    e.preventDefault();
+    const name = document.getElementById('profileName').value;
+    if (window.supabaseClient && currentUser) {
+      await window.supabaseClient.from('learn_profiles').update({ full_name: name }).eq('id', currentUser.id);
+    }
+    if (currentProfile) currentProfile.full_name = name;
+    document.getElementById('userName').textContent = name;
+    document.getElementById('userAvatar').textContent = name[0]?.toUpperCase() || 'M';
+    showToast('Profil berhasil disimpan!', 'success');
+  }
+
+  // --- Sidebar Toggle ---
+  function toggleSidebar(force) {
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+    const isActive = force !== undefined ? force : !sidebar.classList.contains('active');
+    sidebar.classList.toggle('active', isActive);
+    overlay.classList.toggle('active', isActive);
+  }
+</script>
+
+<style>
+  /* Responsive video layout */
+  @media (max-width: 900px) {
+    #view-video > div { grid-template-columns: 1fr !important; }
+  }
+</style>
+</body>
+</html>

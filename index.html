@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Web Desain — Mahir Membuat Website dengan AI</title>
+  <meta name="description"
+    content="Tinggalkan cara lama yang bikin pusing koding. Pelajari sitem rahasia AI untuk membuat website dalam hitungan menit.">
+  <link rel="icon" id="faviconLink" href="">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="#" class="navbar-brand">
+        <span class="brand-icon" id="navLogoIcon">🪄</span>
+        <span id="navLogoText">AI Web Desain</span>
+      </a>
+      <ul class="navbar-nav" id="navMenu">
+        <li><a href="#features">Keunggulan</a></li>
+        <li><a href="#stages">Kurikulum</a></li>
+        <li><a href="#pricing">Harga</a></li>
+      </ul>
+      <div class="navbar-actions" id="navActions">
+        <button class="btn btn-ghost" onclick="openModal('loginModal')">Masuk</button>
+        <button class="btn btn-primary btn-sm" onclick="openModal('registerModal')">Daftar</button>
+        <button class="navbar-toggle" onclick="toggleNav()" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge" id="heroBadge">🚀 RAHASIA BIKIN WEBSITE DALAM HITUNGAN MENIT</div>
+        <h1><span id="heroTitle">Mahir Membuat Website Profesional Hanya dengan</span><br><span class="gradient-text"
+            id="heroHighlight">Ketikan AI</span></h1>
+        <p class="hero-desc" id="heroDesc">Tinggalkan cara lama yang bikin pusing koding berbulan-bulan. Pelajari sistem
+          rahasia bagaimana AI bisa mendesain, menulis kode, dan mengonlinekan website Anda dalam hitungan menit. Bahkan
+          jika Anda gaptek sekalipun!</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-lg" id="heroBtnPrimary" onclick="openModal('registerModal')">Mulai Belajar
+            Sekarang</button>
+          <button class="btn btn-secondary btn-lg" id="heroBtnSecondary" onclick="scrollToEl('#stages')">Lihat Silabus
+            Materi</button>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat-item">
+            <div class="hero-stat-value" id="stat1V">10x</div>
+            <div class="hero-stat-label" id="stat1L">Lebih Cepat</div>
+          </div>
+          <div class="hero-stat-item">
+            <div class="hero-stat-value" id="stat2V">0</div>
+            <div class="hero-stat-label" id="stat2L">Koding Rumit</div>
+          </div>
+          <div class="hero-stat-item">
+            <div class="hero-stat-value" id="stat3V">100%</div>
+            <div class="hero-stat-label" id="stat3L">Bantuan AI Modern</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-overline" id="featOverline">KENAPA AI REVOLUSIONER?</div>
+        <h2 class="section-title" id="featTitle">Kerja Cerdas, Bukan Kerja Keras</h2>
+        <p class="section-desc" id="featDesc">Kuasai skill masa depan yang akan membuat Anda kebanjiran project web
+          desain tanpa perlu begadang nulis kode.</p>
+      </div>
+      <div class="features-grid" id="featuresGrid">
+        <!-- Dynamic Features -->
+      </div>
+    </div>
+  </section>
+
+  <!-- STAGES PREVIEW -->
+  <section class="section" id="stages" style="background: var(--bg-secondary);">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-overline" id="stgOverline">KURIKULUM TERSTRUKTUR</div>
+        <h2 class="section-title" id="stgTitle">Roadmap Belajar yang Jelas & Terarah</h2>
+        <p class="section-desc" id="stgDesc">Kami telah menyusun materi langkah demi langkah dari nol hingga website
+          Anda online. Tidak ada materi ngalor-ngidul, semua praktikal.</p>
+      </div>
+      <div class="stages-preview" id="stagesPreview">
+        <!-- Dynamic Stages -->
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-overline" id="prcOverline">INVESTASI MASA DEPAN</div>
+        <h2 class="section-title" id="prcTitle">Pilih Paket Belajar Anda</h2>
+        <p class="section-desc" id="prcDesc">Investasi sekali untuk skill yang bisa mendatangkan income berkali-kali
+          lipat. Harga akan naik dalam waktu dekat!</p>
+      </div>
+      <div class="pricing-grid" id="pricingGrid">
+        <!-- Dynamic Pricing -->
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section" id="ctaSection" style="background: var(--bg-secondary);">
+    <div class="container" style="text-align:center;">
+      <h2 class="section-title" id="ctaTitle">Siap Punya Skill "Dewa" Bikin Website Cepat?</h2>
+      <p class="section-desc" id="ctaDesc" style="margin-bottom:var(--space-xl);">Gabung bersama kreator digital lainnya
+        dan mulai hasilkan karya website luar biasa hanya berbekal ide dan AI.</p>
+      <button class="btn btn-primary btn-lg" id="ctaBtn" onclick="openModal('registerModal')">Amankan Diskon Hari
+        Ini!</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand" id="footerBrand">🪄 AI Web Desain</div>
+          <p class="footer-desc" id="footerDesc">Pelajari cara termudah membuat website dari nol menggunakan kekuatan
+            Artificial Intelligence.</p>
+          <p class="footer-desc mt-md" id="footerAddress" style="font-size:0.8rem;">Jakarta, Indonesia.</p>
+        </div>
+        <div>
+          <div class="footer-title">Navigasi</div>
+          <ul class="footer-links">
+            <li><a href="#features">Keunggulan</a></li>
+            <li><a href="#stages">Kurikulum</a></li>
+            <li><a href="#pricing">Harga</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-title">Bantuan</div>
+          <ul class="footer-links">
+            <li><a href="#" id="footerWaLink">Hubungi CS</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Kebijakan Privasi</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom" id="footerCopy">&copy; 2026 AI Web Desain. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- LOGIN MODAL -->
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Masuk ke Akun</h3><button class="modal-close" onclick="closeModal('loginModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="loginForm" onsubmit="handleLogin(event)">
+          <div class="form-group"><label class="form-label">Email</label><input type="email" class="form-input"
+              placeholder="email@contoh.com" required></div>
+          <div class="form-group"><label class="form-label">Password</label><input type="password" class="form-input"
+              placeholder="Masukkan password" required></div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Masuk</button>
+        </form>
+        <div class="divider"></div>
+        <p class="text-center text-sm text-muted">Belum punya akun? <a href="#"
+            onclick="switchModal('loginModal','registerModal')">Daftar di sini</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- REGISTER MODAL -->
+  <div class="modal-overlay" id="registerModal">
+    <div class="modal">
+    <div class="modal-header">
+      <h3 id="regModalTitle">Buat Akun Baru</h3><button class="modal-close" onclick="closeModal('registerModal')">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p class="text-sm text-muted mb-md" id="regModalSub">Silakan isi data diri Anda untuk mendaftar.</p>
+      <form id="registerForm" onsubmit="handleRegister(event)">
+        <div class="form-group"><label class="form-label">Nama Lengkap</label><input type="text" name="fullName" class="form-input"
+            placeholder="Nama kamu" required></div>
+        <div class="form-group"><label class="form-label">Email</label><input type="email" name="email" class="form-input"
+            placeholder="email@contoh.com" required></div>
+        <div class="form-group"><label class="form-label">Buat Password</label><input type="password" name="password" class="form-input"
+            placeholder="Minimal 6 karakter" minlength="6" required></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Daftar & Lanjut Pembayaran</button>
+      </form>
+        <div class="divider"></div>
+        <p class="text-center text-sm text-muted">Sudah punya akun? <a href="#"
+            onclick="switchModal('registerModal','loginModal')">Masuk di sini</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAYMENT MODAL -->
+  <div class="modal-overlay" id="paymentModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Instruksi Pembayaran</h3><button class="modal-close" onclick="closeModal('paymentModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="paymentDetails" style="background:var(--bg-secondary); padding:20px; border-radius:12px; margin-bottom:20px; border:1px solid var(--border-color);">
+          <!-- Filled by JS -->
+        </div>
+        <button id="btnConfirmWA" class="btn btn-primary btn-block" style="width:100%;">Konfirmasi via WhatsApp →</button>
+        <p class="text-center text-xs text-muted mt-md">Setelah konfirmasi, Admin akan menyetujui akun Anda dalam 1x24 jam.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/site-config.js"></script>
+  <script>
+    // ---- Load site config & render ----
+    const renderAll = async () => {
+      let C = SiteConfig.load();
+      const remote = await SiteConfig.loadFromSupabase();
+      if (remote) C = remote;
+
+      const id = C.identity, hero = C.hero, feat = C.features, stg = C.stages, prc = C.pricing, cta = C.cta, ft = C.footer;
+
+      // Identity
+      document.title = id.siteName + ' — ' + (hero.title || 'Platform E-Learning');
+      document.getElementById('navLogoIcon').textContent = id.logoIcon;
+      document.getElementById('navLogoText').textContent = id.logoText;
+      if (id.favicon) document.getElementById('faviconLink').href = id.favicon;
+
+      // Hero
+      document.getElementById('heroBadge').textContent = hero.badge || '';
+      document.getElementById('heroTitle').textContent = hero.title || '';
+      document.getElementById('heroHighlight').textContent = hero.titleHighlight || '';
+      document.getElementById('heroDesc').textContent = hero.description || '';
+      document.getElementById('heroBtnPrimary').textContent = hero.btnPrimary || 'Mulai Belajar';
+      document.getElementById('heroBtnSecondary').textContent = hero.btnSecondary || 'Lihat Silabus';
+      document.getElementById('stat1V').textContent = hero.stat1Value || '';
+      document.getElementById('stat1L').textContent = hero.stat1Label || '';
+      document.getElementById('stat2V').textContent = hero.stat2Value || '';
+      document.getElementById('stat2L').textContent = hero.stat2Label || '';
+      document.getElementById('stat3V').textContent = hero.stat3Value || '';
+      document.getElementById('stat3L').textContent = hero.stat3Label || '';
+
+      // Features
+      document.getElementById('featOverline').textContent = feat.overline || '';
+      document.getElementById('featTitle').textContent = feat.title || '';
+      document.getElementById('featDesc').textContent = feat.description || '';
+      document.getElementById('featuresGrid').innerHTML = (feat.items || []).map(f => `
+      <div class="feature-card">
+        <div class="feature-icon ${f.colorClass || 'purple'}" style="width:52px; height:52px; border-radius:var(--radius-md); display:flex; align-items:center; justify-content:center; font-size:1.5rem; margin-bottom:var(--space-md);">
+          ${f.icon}
+        </div>
+        <h3 class="feature-title" style="font-size:1.1rem; font-weight:700; margin-bottom:var(--space-sm);">${f.title}</h3>
+        <p class="feature-desc" style="color:var(--text-secondary); font-size:0.875rem; line-height:1.6;">${f.description}</p>
+      </div>`).join('');
+
+      // Stages
+      document.getElementById('stgOverline').textContent = stg.overline || '';
+      document.getElementById('stgTitle').textContent = stg.title || '';
+      document.getElementById('stgDesc').textContent = stg.description || '';
+
+      let stages = [];
+      if (window.supabaseClient) {
+        const { data } = await window.supabaseClient.from('learn_stages').select('*').eq('is_published', true).order('order_index');
+        stages = data || [];
+      }
+      if (stages.length === 0) {
+        stages = [
+          { title: 'Pengenalan AI & Mindset', description: 'Cara kerja AI dalam web development dan pola pikir (mindset) yang tepat.', videoCount: 5, hours: 1 },
+          { title: 'Mendesain dengan Prompt', description: 'Tips menulis instruksi rahasia (prompt) kepada AI agar menghasilkan layout cantik.', videoCount: 8, hours: 2 },
+          { title: 'Eksekusi & Hosting', description: 'Trik mengubah kode AI menjadi website online gratis dalam hitungan menit.', videoCount: 6, hours: 1.5 },
+        ];
+      }
+      const stageIcons = ['📖', '🔧', '🚀', '💡', '🎯', '🏆'];
+      const grads = [
+        'linear-gradient(135deg,rgba(124,58,237,.3),rgba(59,130,246,.2))',
+        'linear-gradient(135deg,rgba(59,130,246,.3),rgba(16,185,129,.2))',
+        'linear-gradient(135deg,rgba(16,185,129,.3),rgba(245,158,11,.2))',
+        'linear-gradient(135deg,rgba(245,158,11,.3),rgba(239,68,68,.2))',
+      ];
+      document.getElementById('stagesPreview').innerHTML = stages.map((s, i) => `
+      <div class="stage-card">
+        <div class="stage-card-thumb" style="background:${grads[i % grads.length]}">${stageIcons[i % stageIcons.length]}<span class="stage-number">Tahap ${i + 1}</span></div>
+        <div class="stage-card-body">
+          <h3 class="stage-card-title">${s.title}</h3>
+          <div class="stage-card-meta"><span>🎬 ${s.videoCount || '—'} Video</span><span>⏱️ ${s.hours || '—'} Jam</span></div>
+          <p class="card-desc">${s.description || ''}</p>
+        </div>
+      </div>`).join('');
+
+      // Pricing
+      document.getElementById('prcOverline').textContent = prc.overline || '';
+      document.getElementById('prcTitle').textContent = prc.title || '';
+      document.getElementById('prcDesc').textContent = prc.description || '';
+
+      let plans = [];
+      if (window.supabaseClient) {
+        const { data } = await window.supabaseClient.from('learn_membership_plans').select('*').eq('is_active', true).order('price');
+        plans = data || [];
+      }
+      if (plans.length === 0) {
+        plans = [
+          { name: 'Starter', description: 'Coba-coba materi dasar', price: 99000, duration_days: 30, features: ['Akses 2 Tahap Pertama', 'Video Resolusi HD', 'Masa Aktif 30 Hari'] },
+          { name: 'Pro', description: 'Paket paling direkomendasikan', price: 199000, duration_days: 180, featured: true, features: ['Akses SEMUA Tahap', 'Grup Diskusi Premium', 'Sertifikat Kelulusan'] },
+          { name: 'Lifetime', description: 'Bayar sekali untuk selamanya', price: 499000, duration_days: 99999, features: ['Semua Benefit Paket Pro', 'Akses Selamanya', 'Free 10 Template Prompts'] },
+        ];
+      }
+      const fmtP = (p) => new Intl.NumberFormat('id-ID').format(p);
+      document.getElementById('pricingGrid').innerHTML = plans.map(p => {
+        const isFeatured = p.featured || false;
+        const period = p.duration_days >= 99999 ? '/selamanya' : `/${p.duration_days >= 30 ? Math.floor(p.duration_days / 30) + ' bln' : p.duration_days + ' hari'}`;
+        const feats = p.features || [];
+        return `
+        <div class="pricing-card${isFeatured ? ' featured' : ''}">
+          <div class="pricing-name">${p.name}</div>
+          <p class="text-muted text-sm">${p.description || ''}</p>
+          <div class="pricing-price"><span class="currency">Rp</span>${fmtP(p.price)}<span class="period">${period}</span></div>
+          <ul class="pricing-features">${feats.map(f => `<li>${f}</li>`).join('')}</ul>
+          <button class="btn ${isFeatured ? 'btn-primary' : 'btn-secondary'}" style="width:100%;" onclick="openRegisterWithPlan('${p.name}')">Pilih ${p.name}</button>
+        </div>`;
+      }).join('');
+
+      // CTA
+      document.getElementById('ctaTitle').textContent = cta.title || '';
+      document.getElementById('ctaDesc').textContent = cta.description || '';
+      document.getElementById('ctaBtn').textContent = cta.btnText || 'Daftar Sekarang';
+
+      // Footer
+      document.getElementById('footerBrand').textContent = id.logoIcon + ' ' + id.logoText;
+      document.getElementById('footerDesc').textContent = ft.description || '';
+      document.getElementById('footerAddress').textContent = id.address || '';
+      document.getElementById('footerCopy').textContent = ft.copyright || '';
+
+      // WhatsApp
+      const waNum = id.csWhatsapp || '';
+      if (waNum) {
+        document.getElementById('footerWaLink').href = 'https://wa.me/' + waNum.replace(/[^0-9]/g, '');
+      }
+      window.allPlans = plans;
+    };
+
+    // Initial render
+    renderAll();
+
+    // Listen for Supabase ready
+    window.addEventListener('supabaseReady', renderAll);
+
+    // Nav toggle
+    function toggleNav() { document.getElementById('navMenu').classList.toggle('active'); }
+    function openModal(id) { document.getElementById(id).classList.add('active'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+    function switchModal(a, b) { closeModal(a); setTimeout(() => openModal(b), 200); }
+    document.querySelectorAll('.modal-overlay').forEach(el => { el.addEventListener('click', e => { if (e.target === el) closeModal(el.id); }); });
+    function scrollToEl(s) { document.querySelector(s)?.scrollIntoView({ behavior: 'smooth' }); }
+    
+    // Copy Helper
+    async function copyToClipboard(text, label) {
+      try {
+        await navigator.clipboard.writeText(text);
+        const toast = document.createElement('div');
+        toast.style = 'position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:rgba(0,0,0,0.8); color:white; padding:8px 16px; border-radius:20px; font-size:12px; z-index:9999;';
+        toast.textContent = label + ' disalin!';
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 2000);
+      } catch (err) { console.error('Gagal menyalin:', err); }
+    }
+    window.addEventListener('scroll', () => { document.querySelector('.navbar').style.background = scrollY > 50 ? 'rgba(7,7,26,.95)' : 'rgba(7,7,26,.8)'; });
+
+    // Auth
+    let selectedPlan = '';
+    function openRegisterWithPlan(plan) {
+      selectedPlan = plan;
+      document.getElementById('regModalTitle').textContent = 'Daftar Paket ' + plan;
+      document.getElementById('regModalSub').textContent = 'Silakan isi data diri Anda untuk mendaftar paket ' + plan + '.';
+      openModal('registerModal');
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const btn = e.submitter || e.target.querySelector('button[type="submit"]');
+      const originalText = btn.textContent;
+      btn.textContent = 'Memproses...'; btn.disabled = true;
+      try {
+        const email = e.target.querySelector('input[type="email"]').value;
+        const password = e.target.querySelector('input[type="password"]').value;
+        await Auth.login(email, password);
+        const p = await Auth.getProfile();
+        window.location.href = p?.role === 'admin' ? 'admin.html' : 'dashboard.html';
+      } catch (err) {
+        alert(err.message || 'Login gagal');
+      }
+      btn.textContent = originalText; btn.disabled = false;
+    }
+    window.handleLogin = handleLogin;
+
+    async function handleRegister(e) {
+      console.log('Registration start...', e.target);
+      e.preventDefault();
+      
+      const btn = e.submitter || e.target.querySelector('button[type="submit"]');
+      const originalText = btn ? btn.textContent : 'Daftar & Lanjut Pembayaran';
+      
+      if (btn) {
+        btn.textContent = 'Memproses...';
+        btn.disabled = true;
+      }
+
+      try {
+        const formData = new FormData(e.target);
+        const name = formData.get('fullName');
+        const email = formData.get('email');
+        const password = formData.get('password');
+        
+        console.log('Form data extracted:', { name, email, plan: selectedPlan });
+
+        if (!name || !email || !password) {
+          throw new Error('Mohon isi semua data dengan benar (Nama, Email, dan Password)');
+        }
+
+        if (!window.supabaseClient) {
+          throw new Error('Sistem masih bersiap (Supabase belum terhubung). Silakan tunggu sebentar atau refresh halaman.');
+        }
+
+        await Auth.register(email, password, name, selectedPlan);
+        
+        console.log('Registration success, showing payment info');
+        closeModal('registerModal');
+        showPaymentInfo(name, email, selectedPlan);
+      } catch (err) {
+        console.error('Registration Catch Error:', err);
+        // Special handle for 429
+        if (err.status === 429 || (err.message && err.message.toLowerCase().includes('too many'))) {
+          alert('Terlalu banyak percobaan pendaftaran. Silakan tunggu beberapa menit atau gunakan email lain.');
+        } else {
+          alert('Pendaftaran gagal: ' + (err.message || 'Terjadi kesalahan teknis.'));
+        }
+      } finally {
+        if (btn) {
+          btn.textContent = originalText;
+          btn.disabled = false;
+        }
+      }
+    }
+    window.handleRegister = handleRegister;
+
+    function showPaymentInfo(name, email, planName) {
+      const config = SiteConfig.load();
+      const p = config.payment || {};
+      const plan = (window.allPlans || []).find(x => x.name === planName) || { price: 0 };
+      
+      // Unique Code Logic: Subtract 3 digits (1-999)
+      const uniqueCode = Math.floor(Math.random() * 999) + 1;
+      const finalPrice = Math.max(0, plan.price - uniqueCode);
+      const fmt = (n) => new Intl.NumberFormat('id-ID').format(n);
+
+      const html = `
+        <p class="text-sm mb-sm">Halo <strong>${name}</strong>,</p>
+        <p class="text-sm mb-md">Terima kasih telah memilih paket <strong>${planName}</strong>. Silakan lakukan transfer <b>TEPAT</b> sesuai nominal berikut:</p>
+        
+        <div style="background:var(--bg-primary); padding:16px; border-radius:8px; margin-bottom:12px; border:1px dashed var(--border-color);">
+          <div style="font-size:0.75rem; color:var(--text-secondary); margin-bottom:4px;">JUMLAH TRANSFER</div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div style="font-size:1.5rem; font-weight:800; color:var(--accent-primary);">Rp ${fmt(finalPrice)}</div>
+            <button class="btn btn-ghost btn-xs" onclick="copyToClipboard('${finalPrice}', 'Nominal')">📋 Salin</button>
+          </div>
+          <div style="font-size:0.7rem; color:var(--text-muted); margin-top:4px;">*Termasuk kode unik kurangi ${uniqueCode}</div>
+        </div>
+
+        <div style="background:var(--bg-primary); padding:16px; border-radius:8px; margin-bottom:12px; border:1px solid var(--border-color);">
+          <div style="font-size:0.75rem; color:var(--text-secondary); margin-bottom:4px;">NOMOR REKENING (${p.bankName || 'BCA'})</div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div style="font-size:1.1rem; font-weight:700; letter-spacing:1px;">${p.accountNumber || '1234567890'}</div>
+            <button class="btn btn-ghost btn-xs" onclick="copyToClipboard('${p.accountNumber || '1234567890'}', 'No. Rekening')">📋 Salin</button>
+          </div>
+          <div style="font-size:0.85rem; margin-top:4px;">a.n ${p.accountHolder || 'Admin'}</div>
+        </div>
+
+        <p class="text-xs text-muted" style="line-height:1.4;">${p.instructions || 'Simpan bukti transfer Anda untuk proses aktivasi yang lebih cepat.'}</p>
+      `;
+      document.getElementById('paymentDetails').innerHTML = html;
+      
+      const waMsg = encodeURIComponent(`Halo Admin, saya ${name} (${email}) baru saja mendaftar paket ${planName}. Saya akan segera transfer sebesar Rp ${fmt(finalPrice)}. Mohon approve akun saya ya setelah saya kirim bukti. Terima kasih.`);
+      const waUrl = `https://wa.me/${p.waNumber || '628'}?text=${waMsg}`;
+      document.getElementById('btnConfirmWA').onclick = () => window.open(waUrl, '_blank');
+      
+      openModal('paymentModal');
+    }
+
+    // Check session
+    (async () => {
+      // Wait for Supabase
+      for (let i = 0; i < 20; i++) {
+        if (window.supabaseClient) break;
+        await new Promise(r => setTimeout(r, 100));
+      }
+      if (!window.supabaseClient) return;
+
+      const session = await Auth.getSession();
+      if (session) {
+        const p = await Auth.getProfile();
+        document.getElementById('navActions').innerHTML = `
+        <a href="${p?.role === 'admin' ? 'admin.html' : 'dashboard.html'}" class="btn btn-primary btn-sm">Dashboard →</a>
+      `;
+      }
+    })();
+  </script>
+</body>
+
+</html>
