@@ -30,14 +30,15 @@ const Auth = {
   },
 
   // Register
-  async register(email, password, fullName, pendingPlan = '') {
+  async register(email, password, fullName, pendingPlan = '', paymentAmount = 0) {
     const { data, error } = await window.supabaseClient.auth.signUp({
       email,
       password,
       options: { 
         data: { 
           full_name: fullName,
-          pending_plan: pendingPlan
+          pending_plan: pendingPlan,
+          payment_amount: paymentAmount
         } 
       }
     });

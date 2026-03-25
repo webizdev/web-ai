@@ -29,6 +29,7 @@
         <div class="sidebar-section-title">Konten</div>
         <a href="#" class="sidebar-link" onclick="showView('stages')"><span class="link-icon">📚</span> Tahapan</a>
         <a href="#" class="sidebar-link" onclick="showView('videos')"><span class="link-icon">🎬</span> Video</a>
+        <a href="#" class="sidebar-link" onclick="showView('files')"><span class="link-icon">📁</span> File Materi</a>
       </div>
       <div class="sidebar-section">
         <div class="sidebar-section-title">Pengelolaan</div>
@@ -213,10 +214,16 @@
         <div class="table-container"><table class="table"><thead><tr><th>Tahap</th><th>Urutan</th><th>Judul</th><th>Durasi</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="videosTable"></tbody></table></div>
       </div>
 
+      <!-- === FILES === -->
+      <div class="page-view" id="view-files">
+        <div class="flex-between mb-lg"><p class="text-muted text-sm" id="filesCount">0 file</p><button class="btn btn-primary btn-sm" onclick="openFileModal()">+ Tambah File</button></div>
+        <div class="table-container"><table class="table"><thead><tr><th>Tahap</th><th>Judul File</th><th>Link Download</th><th>Aksi</th></tr></thead><tbody id="filesTable"></tbody></table></div>
+      </div>
+
       <!-- === MEMBERS === -->
       <div class="page-view" id="view-members">
         <div class="flex-between mb-lg"><p class="text-muted text-sm" id="membersCount">0 member</p></div>
-        <div class="table-container"><table class="table"><thead><tr><th>Nama</th><th>Email</th><th>Paket</th><th>Status</th><th>Bergabung</th><th>Aksi</th></tr></thead><tbody id="membersTable"></tbody></table></div>
+        <div class="table-container"><table class="table"><thead><tr><th>Nama</th><th>Email</th><th>Paket</th><th>Nominal</th><th>Status</th><th>Bergabung</th><th>Aksi</th></tr></thead><tbody id="membersTable"></tbody></table></div>
       </div>
 
       <!-- === PLANS === -->
@@ -256,6 +263,9 @@
 <!-- VIDEO MODAL -->
 <div class="modal-overlay" id="videoModal"><div class="modal modal-lg"><div class="modal-header"><h3 id="videoModalTitle">Tambah Video</h3><button class="modal-close" onclick="closeModal('videoModal')">&times;</button></div><div class="modal-body"><form id="videoForm" onsubmit="saveVideo(event)"><input type="hidden" id="videoId"><div class="form-group"><label class="form-label">Tahap</label><select class="form-select" id="videoStage" required></select></div><div class="form-group"><label class="form-label">Judul</label><input type="text" class="form-input" id="videoTitle" required></div><div class="form-group"><label class="form-label">Deskripsi</label><textarea class="form-textarea" id="videoDesc"></textarea></div><div class="form-group"><label class="form-label">URL Video</label><input class="form-input" id="videoUrl" placeholder="https://youtube.com/watch?v=..."></div><div class="form-row"><div class="form-group"><label class="form-label">Durasi (detik)</label><input type="number" class="form-input" id="videoDuration" value="0" min="0"></div><div class="form-group"><label class="form-label">Urutan</label><input type="number" class="form-input" id="videoOrder" value="1" min="1"></div></div><div class="form-group"><label class="form-label" style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="videoPublished" checked> Publikasikan</label></div><div style="display:flex;justify-content:flex-end;gap:var(--space-md);margin-top:var(--space-md)"><button type="button" class="btn btn-ghost" onclick="closeModal('videoModal')">Batal</button><button type="submit" class="btn btn-primary">Simpan</button></div></form></div></div></div>
 
+<!-- FILE MODAL -->
+<div class="modal-overlay" id="fileModal"><div class="modal modal-lg"><div class="modal-header"><h3 id="fileModalTitle">Tambah File</h3><button class="modal-close" onclick="closeModal('fileModal')">&times;</button></div><div class="modal-body"><form id="fileForm" onsubmit="saveFile(event)"><input type="hidden" id="fileId"><div class="form-group"><label class="form-label">Tahap</label><select class="form-select" id="fileStage" required></select></div><div class="form-group"><label class="form-label">Judul File</label><input type="text" class="form-input" id="fileTitle" placeholder="Contoh: PDF Materi Dasar" required></div><div class="form-group"><label class="form-label">URL Link Download</label><input type="text" class="form-input" id="fileUrl" placeholder="https://drive.google.com/..." required></div><div style="display:flex;justify-content:flex-end;gap:var(--space-md);margin-top:var(--space-md)"><button type="button" class="btn btn-ghost" onclick="closeModal('fileModal')">Batal</button><button type="submit" class="btn btn-primary">Simpan</button></div></form></div></div></div>
+
 <!-- PLAN MODAL -->
 <div class="modal-overlay" id="planModal">
   <div class="modal modal-lg">
@@ -291,11 +301,12 @@
 <script src="js/site-config.js"></script>
 <script>
 // ===== State =====
-let stages=[], videos=[], members=[], plans=[];
+let stages=[], videos=[], members=[], plans=[], files=[];
 
 function loadDemoData(){
   stages=[{id:'1',title:'Dasar-Dasar Fundamental',description:'Pahami konsep dasar.',order_index:1,is_published:true},{id:'2',title:'Praktik & Penerapan',description:'Terapkan teori.',order_index:2,is_published:true},{id:'3',title:'Proyek & Studi Kasus',description:'Bangun proyek nyata.',order_index:3,is_published:false}];
   videos=[{id:'v1',stage_id:'1',title:'Pengenalan Materi',duration_seconds:600,order_index:1,is_published:true,video_url:''},{id:'v2',stage_id:'1',title:'Konsep Utama',duration_seconds:900,order_index:2,is_published:true,video_url:''},{id:'v3',stage_id:'2',title:'Setup Environment',duration_seconds:480,order_index:1,is_published:true,video_url:''}];
+  files=[{id:'f1',stage_id:'1',title:'Cheat Sheet PDF',file_url:'#'}];
   members=[{id:'u1',full_name:'Budi Santoso',email:'budi@email.com',role:'member',created_at:'2026-01-15'},{id:'u2',full_name:'Siti Rahayu',email:'siti@email.com',role:'member',created_at:'2026-02-20'}];
   plans=[{id:'p1',name:'Basic',description:'Untuk pemula',price:99000,duration_days:30,max_stage_access:3,is_active:true},{id:'p2',name:'Premium',description:'Akses penuh',price:199000,duration_days:30,max_stage_access:null,is_active:true}];
 }
@@ -311,20 +322,21 @@ function loadDemoData(){
   renderOverview();
   loadWebsiteEditor();
 })();
-
 async function loadRemote(){
   try {
-    const[s,v,m,p]=await Promise.all([
+    const[s,v,m,p,f]=await Promise.all([
       window.supabaseClient.from('learn_stages').select('*').order('order_index'),
       window.supabaseClient.from('learn_videos').select('*').order('order_index'),
       window.supabaseClient.from('learn_profiles').select('*').order('created_at',{ascending:false}),
-      window.supabaseClient.from('learn_membership_plans').select('*').order('price')
+      window.supabaseClient.from('learn_membership_plans').select('*').order('price'),
+      window.supabaseClient.from('learn_files').select('*').order('created_at', {ascending:false})
     ]);
     if(s.error) throw new Error('Stages: ' + s.error.message);
     if(v.error) throw new Error('Videos: ' + v.error.message);
     if(m.error) throw new Error('Profiles: ' + m.error.message);
     if(p.error) throw new Error('Plans: ' + p.error.message);
-    stages=s.data||[];videos=v.data||[];members=m.data||[];plans=p.data||[];
+    if(f.error) throw new Error('Files: ' + f.error.message);
+    stages=s.data||[];videos=v.data||[];members=m.data||[];plans=p.data||[];files=f.data||[];
   } catch(err){
     console.error('Load Error:',err);
     showToast('Gagal muat data: ' + (err.message || 'Error tidak diketahui'),'error');
@@ -335,11 +347,12 @@ async function loadRemote(){
 function showView(name){
   document.querySelectorAll('.page-view').forEach(v=>v.classList.remove('active'));
   document.querySelectorAll('.sidebar-link').forEach(l=>l.classList.remove('active'));
-  const titles={overview:'Overview',website:'Edit Halaman',stages:'Tahapan',videos:'Video',members:'Member',plans:'Paket',payment:'Pengaturan Pembayaran'};
+  const titles={overview:'Overview',website:'Edit Halaman',stages:'Tahapan',videos:'Video',files:'File Materi',members:'Member',plans:'Paket',payment:'Pengaturan Pembayaran'};
   document.getElementById('pageTitle').textContent=titles[name]||'';
   document.getElementById('view-'+name)?.classList.add('active');
   document.querySelectorAll('.sidebar-link').forEach(l=>{if(l.getAttribute('onclick')?.includes(name))l.classList.add('active');});
   if(name==='stages')renderStages();if(name==='videos')renderVideos();if(name==='members')renderMembers();if(name==='plans')renderPlans();
+  if(name==='files')renderFiles();
   if(name==='website'){loadWebsiteEditor();renderWStages();renderWPlans();}
   if(name==='payment')loadPaymentEditor();
   toggleSidebar(false);
@@ -577,6 +590,42 @@ async function saveVideo(e){
 }
 
 // ==========================================
+// FILES CRUD
+// ==========================================
+function renderFiles(){
+  document.getElementById('filesCount').textContent=files.length+' file';
+  document.getElementById('filesTable').innerHTML=files.map(f=>{const st=stages.find(s=>s.id===f.stage_id);return`<tr><td><span class="badge badge-primary">${st?.title||'-'}</span></td><td><strong style="color:var(--text-primary)">${f.title}</strong></td><td><a href="${f.file_url}" target="_blank" class="text-xs text-accent-light" style="word-break:break-all">${f.file_url}</a></td><td><div class="flex" style="gap:6px"><button class="btn-icon" onclick="editFile('${f.id}')">✏️</button><button class="btn-icon" onclick="confirmDelete('file','${f.id}','${f.title}')">🗑️</button></div></td></tr>`;}).join('')||'<tr><td colspan="4" class="text-center text-muted" style="padding:32px">Belum ada file materi</td></tr>';
+}
+function openFileModal(d){
+  document.getElementById('fileModalTitle').textContent=d?'Edit File':'Tambah File';document.getElementById('fileId').value=d?.id||'';
+  document.getElementById('fileStage').innerHTML=stages.map(s=>`<option value="${s.id}" ${d?.stage_id===s.id?'selected':''}>${s.title}</option>`).join('');
+  document.getElementById('fileTitle').value=d?.title||'';document.getElementById('fileUrl').value=d?.file_url||'';
+  openModal('fileModal');
+}
+function editFile(id){openFileModal(files.find(f=>f.id===id));}
+async function saveFile(e){
+  e.preventDefault();const id=document.getElementById('fileId').value;
+  const p={stage_id:document.getElementById('fileStage').value,title:document.getElementById('fileTitle').value,file_url:document.getElementById('fileUrl').value};
+  try {
+    if (window.supabaseClient){
+      let res;
+      if(id){res=await window.supabaseClient.from('learn_files').update(p).eq('id',id);}
+      else{res=await window.supabaseClient.from('learn_files').insert(p);}
+      if(res.error) throw res.error;
+      await loadRemote();
+    }else{
+      if(id){const i=files.findIndex(f=>f.id===id);if(i>=0)files[i]={...files[i],...p};}
+      else{files.push({id:'f'+Date.now(),...p});}
+    }
+    closeModal('fileModal');renderFiles();
+    showToast(id?'File diperbarui':'File ditambahkan','success');
+  } catch(err){
+    console.error('Save File Error:',err);
+    showToast(err.message||'Gagal menyimpan file','error');
+  }
+}
+
+// ==========================================
 // MEMBERS & PLANS
 // ==========================================
 function renderMembers(){
@@ -585,8 +634,9 @@ function renderMembers(){
     const isApproved = m.is_approved || m.role === 'admin';
     const statusBadge = isApproved ? '<span class="badge badge-success">Aktif</span>' : '<span class="badge badge-warning">Pending</span>';
     const approveBtn = (!isApproved && m.role !== 'admin') ? `<button class="btn btn-primary btn-xs" onclick="approveMember('${m.id}')">Approve</button>` : '';
-    return `<tr><td><strong style="color:var(--text-primary)">${m.full_name||'-'}</strong></td><td>${m.email||'-'}</td><td><span class="badge badge-info">${m.pending_plan||'-'}</span></td><td>${statusBadge}</td><td>${m.created_at?formatDate(m.created_at):'-'}</td><td>${approveBtn}</td></tr>`;
-  }).join('')||'<tr><td colspan="6" class="text-center text-muted" style="padding:32px">Belum ada member</td></tr>';
+    const nominal = m.payment_amount ? formatPrice(m.payment_amount) : '-';
+    return `<tr><td><strong style="color:var(--text-primary)">${m.full_name||'-'}</strong></td><td>${m.email||'-'}</td><td><span class="badge badge-info">${m.pending_plan||'-'}</span></td><td style="font-family:monospace;font-weight:bold;color:var(--accent-light)">${nominal}</td><td>${statusBadge}</td><td>${m.created_at?formatDate(m.created_at):'-'}</td><td>${approveBtn}</td></tr>`;
+  }).join('')||'<tr><td colspan="7" class="text-center text-muted" style="padding:32px">Belum ada member</td></tr>';
 }
 
 async function approveMember(id){
@@ -649,7 +699,7 @@ async function execDelete(){
   const{type,id}=deleteTarget;
   try {
     if (window.supabaseClient){
-      const tb=type==='stage'?'learn_stages':type==='video'?'learn_videos':'learn_membership_plans';
+      const tb=type==='stage'?'learn_stages':type==='video'?'learn_videos':type==='file'?'learn_files':'learn_membership_plans';
       const res=await window.supabaseClient.from(tb).delete().eq('id',id);
       if(res.error) throw res.error;
       await loadRemote();
@@ -661,6 +711,7 @@ async function execDelete(){
     closeModal('deleteModal');
     if(type==='stage'){renderStages();renderWStages();}
     if(type==='video')renderVideos();
+    if(type==='file')renderFiles();
     if(type==='plan'){renderPlans();renderWPlans();}
     renderOverview();showToast('Data dihapus','success');
   } catch(err){

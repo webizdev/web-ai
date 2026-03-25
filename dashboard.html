@@ -118,6 +118,12 @@
           <div>
             <h3 style="font-size:0.9rem;font-weight:700;margin-bottom:var(--space-md);" id="videoListTitle">Video dalam Tahap</h3>
             <ul class="video-list" id="videoList"></ul>
+            
+            <!-- MATERIALS / FILES -->
+            <div id="materialsSection" style="margin-top:var(--space-xl);">
+              <h3 style="font-size:0.9rem;font-weight:700;margin-bottom:var(--space-md);">Download Materi</h3>
+              <ul class="video-list" id="fileList"></ul>
+            </div>
           </div>
         </div>
       </div>
@@ -155,6 +161,7 @@
   let currentProfile = null;
   let allStages = [];
   let allVideos = [];
+  let allFiles = [];
   let userProgress = [];
   let currentVideoId = null;
   let currentStageId = null;
@@ -196,14 +203,16 @@
       userProgress = [];
       return;
     }
-    const [stageRes, videoRes, progressRes] = await Promise.all([
+    const [stageRes, videoRes, progressRes, fileRes] = await Promise.all([
       window.supabaseClient.from('learn_stages').select('*').eq('is_published', true).order('order_index'),
       window.supabaseClient.from('learn_videos').select('*').eq('is_published', true).order('order_index'),
       window.supabaseClient.from('learn_user_progress').select('*').eq('user_id', currentUser.id),
+      window.supabaseClient.from('learn_files').select('*').order('created_at', {ascending:true})
     ]);
     allStages = stageRes.data || [];
     allVideos = videoRes.data || [];
     userProgress = progressRes.data || [];
+    allFiles = fileRes.data || [];
   }
 
   // --- Render Overview ---
@@ -285,9 +294,29 @@
 
     document.getElementById('videoListTitle').textContent = stage.title;
     renderVideoList(videos);
+    renderFileList(stageId);
     playVideo(videos[0].id, videos);
     showView('video');
-  }
+}
+
+function renderFileList(stageId) {
+    const container = document.getElementById('fileList');
+    const files = allFiles.filter(f => f.stage_id === stageId);
+    if (files.length === 0) {
+        document.getElementById('materialsSection').style.display = 'none';
+        return;
+    }
+    document.getElementById('materialsSection').style.display = 'block';
+    container.innerHTML = files.map(f => `
+      <li class="video-item" style="cursor:default;" onclick="window.open('${f.file_url}', '_blank')">
+        <div class="video-item-number" style="background:var(--bg-secondary); color:var(--text-muted);">💾</div>
+        <div class="video-item-info">
+          <div class="video-item-title">${f.title}</div>
+          <div class="video-item-duration" style="color:var(--accent-light);">Klik untuk Download</div>
+        </div>
+      </li>
+    `).join('');
+}
 
   function renderVideoList(videos) {
     const container = document.getElementById('videoList');
